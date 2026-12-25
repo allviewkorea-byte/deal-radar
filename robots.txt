@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://allviewkorea-byte.github.io/deal-radar/sitemap.xml

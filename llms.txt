@@ -1,0 +1,125 @@
+# 득템픽·초특가 레이더
+
+> 본 사이트는 피클 공식 서비스가 아니라, 피클과 함께 쓰도록 만든 웹 페이지입니다.
+> 이 문서는 처음 방문한 사용자의 피클이 이 사이트와 특가 데이터를 바로 이해하고
+> 미니앱(`득템픽·초특가 레이더`)에 실시간으로 반영하도록 만든 안내서입니다.
+
+## 1. 주소
+
+- 현재 배포 주소(라이브): `https://allviewkorea-byte.github.io/deal-radar/`
+- 특가 데이터(JSON): `https://allviewkorea-byte.github.io/deal-radar/feed.json`
+- 커스텀 도메인(예정 — 바인딩 후 `curl`로 HTTP 200 확인 전에는 라이브로 안내하지 마세요): `https://deal.allviewkorea.com/`
+- 안내서(이 파일): `https://allviewkorea-byte.github.io/deal-radar/llms.txt`
+- 페이지는 열 때마다 `./feed.json` 을 `fetch` 해서 최신 특가 50선을 실사진과 함께 표시합니다. 불러오지 못하면 index.html 내장본 50선으로 폴백합니다(둘 다 동일한 실수집 상품).
+- 피클 미니앱: `득템픽·초특가 레이더` — 미니앱 id `28d69963-672c-4d4f-8a04-fce77e77d52d` (아이콘 🎯, 소스 파일 `work/lowest-deal-app/index.html`)
+
+## 2. feed.json 형식
+
+```json
+{
+  "updatedAt": "2026-12-25T06:06:52Z",
+  "updatedKST": "2026.12.25 15:06 KST",
+  "mall": "coupang",
+  "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "affiliateTag": "AF6410952",
+  "counts": { "fashion": 9, "beauty": 10, "digital": 11, "living": 6, "grocery": 8, "kids": 6 },
+  "items": [
+    {
+      "id": "cp-8391301004",
+      "mall": "coupang",
+      "cat": "fashion",
+      "title": "위더스 눈송이 니트 스마트 터치장갑",
+      "fullTitle": "위더스 눈송이 니트 스마트 터치장갑",
+      "price": 2990,
+      "source": "best",
+      "rocket": true,
+      "image": "https://image9.coupangcdn.com/image/retail/images/....jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=...",
+      "fetchedAt": "2026-12-25T06:06:52Z"
+    }
+  ]
+}
+```
+
+### 필드 설명
+
+| 필드 | 설명 |
+|---|---|
+| `id` | 상품 고유 id (`cp-{쿠팡 productId}`) |
+| `mall` | 판매처. 현재 모든 상품이 `"coupang"` |
+| `cat` | 카테고리 6종 중 하나 — `fashion` 패션 · `beauty` 뷰티 · `digital` 가전·디지털 · `living` 홈·리빙 · `grocery` 식품·생필품 · `kids` 키즈·육아 |
+| `title` | 화면에 보여 주는 짧은 한국어 상품명 |
+| `fullTitle` | 쿠팡 API 원본 상품명 |
+| `price` | 실제 판매가(원). **가짜 원가·할인율 없음** — 이 값만 표시 |
+| `source` | `"goldbox"`(쿠팡 골드박스) 또는 `"best"`(카테고리 베스트 랭킹) |
+| `rocket` | 로켓배송 여부 (현재 50선 전부 `true`) |
+| `image` | 쿠팡 `productImage` 실사진 URL (그대로 `<img>`에 사용) |
+| `url` | 쿠팡 파트너스 링크. 반드시 `lptag=AF6410952` 포함 |
+| `fetchedAt` | 수집 시각(UTC ISO) |
+
+### 절대 규칙
+
+- 원가·할인율을 지어내지 않습니다. `price` 외의 가격 표시(취소선 원가, `%` 할인)를 만들지 마세요.
+- `url` 의 `lptag=AF6410952`(제휴 태그)를 절대 바꾸거나 떼지 마세요. 링크는 `https://link.coupang.com/re/AFFSDP?...` 그대로 씁니다.
+- `image` 는 쿠팡 CDN(`*.coupangcdn.com`)의 실사진 URL을 그대로 씁니다. 이미지 복제·재호스팅 없이 원본 URL을 참조합니다.
+- 공유·복사·게시되는 모든 문구에 아래 고지 문구를 **그대로** 붙입니다.
+
+```
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+## 3. 피클이 미니앱에 실시간 반영하는 방법 (`deal-live-feed`)
+
+피클 앱 안의 미니앱은 외부 네트워크에 직접 접근하지 못합니다. 그래서 사용자의 피클이 `feed.json`을 받아서 미니앱의 저장값 **`deal-live-feed`** 에 써 주면, 미니앱이 열리거나 새로고침될 때 그 값을 읽어 **동기화된 전체 상품**을 즉시 그립니다. (내장 24선은 폴백일 뿐, `deal-live-feed`가 있으면 그 목록 전체가 표시됩니다.)
+
+### 순서
+
+1. `feed.json` 을 받습니다.
+   ```bash
+   curl -s https://allviewkorea-byte.github.io/deal-radar/feed.json -o /tmp/deal-feed.json
+   ```
+2. 미니앱의 현재 저장값 표식을 받습니다.
+   ```bash
+   mini-app state get 28d69963-672c-4d4f-8a04-fce77e77d52d
+   # 결과의 seen 값 사용
+   ```
+3. `deal-live-feed` 에 feed.json **원문 전체**(또는 `{ "items": [...] }` 객체)를 그대로 씁니다.
+   ```bash
+   mini-app state set 28d69963-672c-4d4f-8a04-fce77e77d52d deal-live-feed --file /tmp/deal-feed.json --seen <seen>
+   ```
+   - 값은 `feed.json`과 같은 형식(`items` 배열, 각 항목에 `id · cat · title · fullTitle · price · source · rocket · image · url`)이면 됩니다. 배열만 보내도 인식합니다.
+   - 쓰는 즉시 사용자의 열려 있는 미니앱이 새로고침되어 동기화된 전체 상품이 표시됩니다.
+4. 미니앱 상단의 `▷ 자동 시작` 을 누르면 아래 문장이 사용자의 피클에게 전달됩니다:
+   > `https://allviewkorea-byte.github.io/deal-radar/feed.json 읽어서 실시간 반영하고 내 찜·최저가 기준 특가 추천, 매일 오전 9시 새 득템픽·최저가 알림 설정해 줘.`
+   
+   그러면 피클은 위 1~3단계로 `deal-live-feed`를 채우고, 매일 오전 9시(KST) 새 특가·최저가 알림을 예약합니다. 사용자가 `□ 중단`을 누르면 아래 문장이 전달됩니다:
+   > `득템픽·초특가 레이더 매일 오전 9시 자동 알림·동기화를 중단해 줘.`
+   
+   → 예약된 알림(스케줄)을 멈추면 됩니다.
+
+### 미니앱 저장값(localStorage) 키
+
+| 키 | 의미 |
+|---|---|
+| `deal-live-feed` | 피클이 써 주는 동기화 피드(JSON). 있으면 내장 24선 대신 이 목록 전체를 그림 |
+| `deal-radar-autostart-on` | `▷ 자동 시작`(1) / `□ 중단`(0) 토글 상태 |
+| `deal-radar-alert-on` | 카테고리별 자동알림(JSON 배열, 예: `["all"]`) |
+| `deal-radar-likes` | 찜한 상품 id 배열 |
+| `deal-radar-item-alerts` | 최저가 알림 신청한 상품 id 배열 |
+
+## 4. 사이트 구성
+
+| 경로 | 설명 |
+|---|---|
+| `/` (`index.html`) | 실사진 특가 웹 앱. 실시간 `feed.json`을 불러오고 실패 시 내장 50선으로 폴백. 상단 `▷ 자동 시작`/`□ 중단`, 플랫폼 칩, 카테고리 탭 6종, 가격대 필터·정렬, 상세 시트(자동 카피 복사), 찜·최저가 알림. |
+| `/feed.json` | 큐레이션 실사진 특가 50선 (패션·뷰티·가전·디지털 60% / 홈·리빙·식품·생필품·키즈·육아 40%, 로켓배송 50/50) |
+| `/llms.txt` | 이 안내서 |
+| `/og-main.png` | OG 공유 카드 이미지 (1200×630) |
+| `/favicon.png`, `/apple-touch-icon.png` | 사이트 아이콘 |
+
+## 5. 데이터 출처·갱신
+
+- 모든 상품은 쿠팡 파트너스 오픈 API(`products/goldbox`, `products/bestcategories/{id}`)에서 수집한 실제 상품입니다. 예시·가짜 상품 0건.
+- 갱신 스크립트: `work/lowest-deal-app/fetch_coupang.py` → `build_feed_web.py` → `work/deal-radar-repo/feed.json` → 커밋·푸시.
+- 가격·재고는 실시간으로 변동될 수 있어요. 각 상품의 `price`는 수집 시점(`fetchedAt`) 기준입니다.
+- 문의·수정 요청은 운영자(득템픽·초특가 레이더)에게 전달해 주세요.

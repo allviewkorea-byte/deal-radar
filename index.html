@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>득템픽·초특가 레이더 — 쿠팡 실시간 특가</title>
+<meta name="description" content="쿠팡 골드박스·카테고리 베스트에서 고른 실사진 특가 50선. 오늘의 득템픽을 실사진과 실제 판매가로 확인하고, 피클에게 자동 반영을 맡겨 보세요.">
+<link rel="canonical" href="https://allviewkorea-byte.github.io/deal-radar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="득템픽·초특가 레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="득템픽·초특가 레이더 — 쿠팡 실시간 특가 50선">
+<meta property="og:description" content="쿠팡 골드박스·카테고리 베스트에서 고른 실사진 특가 50선. 오늘의 득템픽을 실사진으로 바로 확인하세요.">
+<meta property="og:url" content="https://allviewkorea-byte.github.io/deal-radar/">
+<meta property="og:image" content="https://allviewkorea-byte.github.io/deal-radar/og-main.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="득템픽·초특가 레이더 — 쿠팡 실시간 특가 50선">
+<meta name="twitter:description" content="쿠팡 골드박스·카테고리 베스트에서 고른 실사진 특가 50선.">
+<meta name="twitter:image" content="https://allviewkorea-byte.github.io/deal-radar/og-main.png">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{
+  --bg:#FFFFFF; --surf:#F5F6F8; --line:#E5E7EB; --ink:#111318; --mut:#6B7280; --faint:#9CA3AF;
+  --red:#E11D48; --dark:#181A1F; --green:#0B8A56;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:#FFFFFF}
+body{
+  min-height:100vh;color:var(--ink);background:var(--bg);
+  font-family:Pretendard,'Pretendard Variable',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;letter-spacing:-.02em;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+#app{max-width:430px;margin:0 auto;min-height:100vh;padding:10px 14px 118px;position:relative}
+
+/* ── top bar ───────────────────────── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 0}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{flex:none;width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.logo svg{width:19px;height:19px;display:block}
+.brand h1{margin:0;font-size:18px;font-weight:800;line-height:1.05;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.brand h1 .dot{display:inline-block;margin:0 1.5px;letter-spacing:0;font-weight:800;color:var(--ink)}
+.brand p{margin:4px 0 0;font-size:10.5px;font-weight:500;color:var(--mut);letter-spacing:-.01em;white-space:nowrap}
+.top-act{display:flex;align-items:center;gap:5px;flex:none}
+.iconbtn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;padding:0}
+.iconbtn svg{width:14px;height:14px}
+.iconbtn:active{transform:scale(.95)}
+.wishpill{height:30px;padding:0 10px 0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:10.5px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wishpill svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.9;flex:none}
+.wishpill.has svg{fill:var(--ink);stroke:var(--ink)}
+.wishpill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.wishpill.on svg{fill:none;stroke:#fff}
+
+/* ── radar bar : 자동 시작/중단 토글 + 상태 ───────────── */
+.radar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0 8px}
+.asw{border:1px solid #0B8A56;border-radius:10px;background:#0B8A56;height:34px;min-width:0;padding:0 11px;color:#fff;text-align:center;justify-content:center;align-items:center;gap:5px;font-size:12px;font-weight:800;white-space:nowrap;display:inline-flex;text-decoration:none;letter-spacing:-.02em;box-shadow:0 1px 3px #0b8a5626}
+.asw svg{width:11px;height:11px;flex:none}
+.asw:active{filter:brightness(.95)}
+.asw.pl{animation:ap .8s ease-in-out 4}
+@keyframes ap{50%{box-shadow:0 0 0 4px #0b8a5666,0 0 14px 4px #0b8a56b3;transform:scale(1.06)}}
+.asw.stop{border-color:#D1D6DB;background:#fff;color:#B42318;box-shadow:0 1px 2px rgba(17,19,24,.06)}
+.asw .i2,.asw .t2{display:none}
+.asw.stop .i1,.asw.stop .t1{display:none}
+.asw.stop .i2,.asw.stop .t2{display:inline-flex}
+.mon{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:var(--mut);white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mon i{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;flex:none}
+.mon b{color:var(--ink);font-weight:800}
+
+/* ── search ────────────────────────── */
+.search{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:3px 3px 3px 11px}
+.search>svg{width:15px;height:15px;flex:none;color:var(--mut)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;height:34px;padding:0;font-size:12px;font-weight:500;letter-spacing:-.02em}
+.search input::placeholder{color:#9CA3AF;font-weight:500}
+.search .go{flex:none;height:34px;padding:0 14px;border-radius:7px;border:0;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:-.01em}
+.search .go:active{opacity:.85}
+
+/* ── platform chips : 1줄 좌우 스크롤 ── */
+.chips{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:10px -14px 0;padding:0 14px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;--mf:0px;--mr:26px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--mf),#000 calc(100% - var(--mr)),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 var(--mf),#000 calc(100% - var(--mr)),transparent 100%)}
+.chips::-webkit-scrollbar{display:none;width:0;height:0}
+.chips.is-scrolled{--mf:16px}
+.chips.at-end{--mr:0px}
+.chip{flex:none;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:600;color:#374151;display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:-.02em}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+
+/* ── category underline tabs : 1줄 좌우 스크롤 ── */
+.catwrap{margin:10px -14px 0;padding:0 14px;border-bottom:1px solid var(--line);overflow:hidden;--mf:0px;--mr:26px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--mf),#000 calc(100% - var(--mr)),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 var(--mf),#000 calc(100% - var(--mr)),transparent 100%)}
+.catwrap.is-scrolled{--mf:16px}
+.catwrap.at-end{--mr:0px}
+.cats{display:flex;flex-wrap:nowrap;align-items:center;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.cats::-webkit-scrollbar{display:none;width:0;height:0}
+.cat{flex:none;height:40px;padding:0 11px;border:0;background:none;border-bottom:2px solid transparent;font-size:13px;font-weight:600;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;gap:5px;letter-spacing:-.02em;white-space:nowrap}
+.cat .cnt{font-size:10.5px;font-weight:600;color:#9CA3AF;font-variant-numeric:tabular-nums}
+.cat.on{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
+.cat.on .cnt{color:var(--ink);font-weight:700}
+
+/* ── price filter + sort ───────────── */
+.prices{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin:10px 0;min-width:0}
+.pchips{display:flex;flex-wrap:nowrap;gap:5px;min-width:0}
+.pchip{flex:none;height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:10.5px;font-weight:600;color:var(--mut);white-space:nowrap;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.pchip.on{border-color:var(--ink);color:var(--ink);font-weight:700}
+.sort{margin-left:auto;display:flex;align-items:center;flex:none}
+.sort select{height:28px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:700;color:var(--ink);padding:0 20px 0 8px;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111318' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 7px center;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* ── hook banner ───────────────────── */
+.hook{display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:10px;padding:11px 12px;margin:0 0 12px;color:#fff}
+.hook-tx{position:relative;min-width:0;flex:1}
+.hook-head{display:flex;align-items:center;gap:6px;min-width:0}
+.live{flex:none;background:var(--red);color:#fff;font-size:9px;font-weight:800;letter-spacing:.07em;padding:2px 5px;border-radius:4px;line-height:1.25}
+.hook-head strong{font-size:14.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.hook-tx p{margin:4px 0 0;font-size:10.5px;font-weight:500;color:#9CA3AF;letter-spacing:-.015em;white-space:nowrap}
+.hook-copy{flex:none;height:32px;padding:0 10px;border-radius:7px;border:0;background:#fff;color:var(--ink);font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:4px;letter-spacing:-.02em;white-space:nowrap;transition:background .18s,color .18s}
+.hook-copy svg{width:12px;height:12px}
+.hook-copy:active{transform:scale(.96)}
+.hook-copy[aria-pressed="true"]{background:var(--green);color:#fff}
+.hook[hidden]{display:none}
+
+/* ── grid & real-photo deal cards ──── */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:6px}
+.gdiv{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:4px 0 0;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:-.01em}
+.gdiv::before,.gdiv::after{content:'';flex:1;height:1px;background:var(--line)}
+.gdiv span{white-space:nowrap}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .1s}
+.card:active{transform:scale(.985)}
+.pic{position:relative;aspect-ratio:1/1;width:100%;background:var(--surf);overflow:hidden;border-bottom:1px solid var(--line)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:var(--surf)}
+.pic-fb{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);
+  background-color:var(--surf);background-image:linear-gradient(#E9ECF0 1px,transparent 1px),linear-gradient(90deg,#E9ECF0 1px,transparent 1px);background-size:16px 16px}
+.pic-fb b{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.pic-fb span{font-size:9.5px;font-weight:600;color:var(--mut)}
+.pic.is-fail img{display:none}
+.pic.is-fail .pic-fb{display:flex}
+.pic .b-cat{position:absolute;left:8px;top:8px;height:20px;padding:0 6px;border-radius:5px;background:rgba(255,255,255,.94);border:1px solid rgba(17,19,24,.08);color:var(--ink);font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 1px 2px rgba(17,19,24,.08)}
+.pic .b-src{position:absolute;left:8px;bottom:8px;height:21px;padding:0 6px;border-radius:5px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:-.01em;box-shadow:0 1px 3px rgba(17,19,24,.18)}
+.pic .b-src.best{background:#fff;color:var(--ink);border:1px solid rgba(17,19,24,.08);font-weight:700}
+.heart{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(17,19,24,.1);background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--ink);padding:0;box-shadow:0 1px 3px rgba(17,19,24,.12)}
+.heart svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.heart.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.heart.on svg{fill:#fff}
+.heart:active{transform:scale(.9)}
+.card-body{display:flex;flex-direction:column;flex:1;padding:9px 9px 11px}
+.card h3{margin:0;font-size:12.5px;font-weight:600;line-height:1.36;letter-spacing:-.03em;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.price{display:flex;align-items:baseline;gap:5px;margin-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price b{font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.cmeta{display:flex;align-items:center;gap:4px;margin-top:5px;min-width:0}
+.t-rocket{height:19px;padding:0 5px;border-radius:4px;border:1px solid var(--line);background:#fff;color:#374151;font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:-.02em}
+.cmeta .sbadge{margin-left:auto;font-size:8.5px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:13px;letter-spacing:0}
+.empty{grid-column:1/-1;text-align:center;padding:34px 10px;color:var(--mut);font-size:12px;font-weight:600;line-height:1.6;background:var(--surf);border:1px solid var(--line);border-radius:10px}
+.empty b{color:var(--ink);font-weight:800}
+.empty button{margin-top:10px;height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:11.5px;font-weight:700}
+
+/* ── footer disclosure ─────────────── */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:7px 14px calc(7px + env(safe-area-inset-bottom));text-align:center;font-size:9.5px;font-weight:500;letter-spacing:-.015em;color:var(--mut);background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);line-height:1.45}
+.foot .disc{display:block;color:#374151;font-weight:600}
+.foot .ts{display:block;color:var(--faint);font-size:9px;font-variant-numeric:tabular-nums;margin-top:1px}
+
+/* ── detail sheet ──────────────────── */
+.sheet-wrap{position:fixed;inset:0;z-index:20;display:none}
+.sheet-wrap.open{display:block}
+.backdrop{position:absolute;inset:0;background:rgba(17,19,24,.52)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:#fff;border-radius:12px 12px 0 0;padding:8px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(17,19,24,.24);animation:up .24s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 20px);overflow-y:auto}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.grab{width:36px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 10px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sright{display:flex;align-items:center;gap:6px}
+.shead .lbl{font-size:11px;font-weight:800;color:var(--ink);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:6px}
+.shead .lbl i{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
+.shead .demo{font-size:9.5px;font-weight:600;color:var(--mut);background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.xbtn{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;padding:0}
+.xbtn svg{width:13px;height:13px}
+.dpic{position:relative;width:100%;aspect-ratio:1/1;max-height:290px;border-radius:12px;overflow:hidden;background:var(--surf);border:1px solid var(--line)}
+.dpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.dpic .b-cat{position:absolute;left:10px;top:10px;height:22px;padding:0 7px;border-radius:5px;background:rgba(255,255,255,.95);border:1px solid rgba(17,19,24,.08);color:var(--ink);font-size:10px;font-weight:700;display:inline-flex;align-items:center;box-shadow:0 1px 2px rgba(17,19,24,.1)}
+.dpic .b-src{position:absolute;left:10px;bottom:10px;height:22px;padding:0 7px;border-radius:5px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center}
+.dpic .b-src.best{background:#fff;color:var(--ink);border:1px solid rgba(17,19,24,.08);font-weight:700}
+.dt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:12px}
+.dt h2{margin:0;font-size:15.5px;font-weight:800;line-height:1.32;letter-spacing:-.03em;color:var(--ink)}
+.dfull{margin:4px 0 0;font-size:10.5px;font-weight:500;color:var(--faint);line-height:1.45;letter-spacing:-.015em}
+.dprice{display:flex;align-items:baseline;gap:5px;margin-top:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dprice b{font-size:24px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.dprice small{font-size:10px;font-weight:600;color:var(--mut)}
+.bd{margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bdrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;font-size:12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.bdrow:first-child{border-top:0}
+.bdrow .k{color:var(--mut);font-weight:500;letter-spacing:-.015em;white-space:nowrap}
+.bdrow .v{font-weight:700;color:var(--ink);letter-spacing:-.02em;text-align:right}
+.bdrow.rate{background:var(--surf)}
+.bdrow.rate .v{color:var(--red);font-weight:800}
+
+.hcard{margin-top:12px;background:var(--ink);border-radius:10px;padding:12px 12px 11px;color:#fff}
+.hchead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hchead .lab{font-size:10px;font-weight:700;color:#9CA3AF;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hchead .lab svg{width:11px;height:11px}
+.hchead .tag{flex:none;font-size:9px;font-weight:800;color:#fff;background:var(--red);border-radius:4px;padding:2px 6px;letter-spacing:-.005em;white-space:nowrap}
+.hctext{margin:8px 0 0;-webkit-user-select:text;user-select:text}
+.hctext *{-webkit-user-select:text;user-select:text}
+.hctext .em{display:block;font-size:13.5px;font-weight:800;line-height:1.4;color:#fff;letter-spacing:-.025em}
+.hctext .ln{display:block;margin-top:2px;font-size:11.5px;font-weight:500;line-height:1.5;color:#D1D5DB;letter-spacing:-.02em}
+.hctext small{display:block;margin-top:3px;font-size:10.5px;font-weight:500;line-height:1.45;color:#9CA3AF;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.hcfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
+.hctags{font-size:10px;font-weight:600;color:#9CA3AF;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:text;user-select:text}
+.cpbtn{flex:none;height:28px;padding:0 10px;border-radius:6px;border:0;background:#fff;color:var(--ink);font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;letter-spacing:-.02em}
+.cpbtn svg{width:12px;height:12px}
+.cpbtn:active{transform:scale(.96)}
+
+.dacts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.btn{width:100%;border-radius:10px;display:flex;align-items:center;gap:8px;text-decoration:none;letter-spacing:-.02em;border:0}
+.btn .txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.btn .txt b{font-size:14.5px;font-weight:800}
+.btn .txt small{font-size:9.5px;font-weight:500;margin-top:2px}
+.btn svg{flex:none}
+.btn-go{height:50px;padding:0 14px;background:var(--ink);color:#fff;justify-content:space-between}
+.btn-go .txt small{color:rgba(255,255,255,.62)}
+.btn-go .arw{width:18px;height:18px}
+.btn-bell{height:46px;padding:0 14px;background:#fff;border:1px solid var(--ink);color:var(--ink);justify-content:center}
+.btn-bell>svg{width:16px;height:16px}
+.btn-bell .txt{text-align:left}
+.btn-bell .txt b{font-size:13.5px}
+.btn-bell .txt small{color:var(--mut)}
+.btn-bell.on{background:var(--ink);color:#fff}
+.btn-bell.on .txt small{color:rgba(255,255,255,.62)}
+.btn:active{opacity:.9}
+
+.notice{display:flex;gap:7px;align-items:flex-start;margin:10px 0 0;padding:10px;border-radius:8px;background:var(--surf);color:var(--mut);font-size:10px;font-weight:500;line-height:1.5;letter-spacing:-.015em}
+.notice svg{width:13px;height:13px;flex:none;margin-top:1px;color:var(--mut)}
+.notice b{color:#374151;font-weight:700}
+.notice span{display:block;color:var(--mut)}
+.notice span span{display:inline;font-variant-numeric:tabular-nums}
+
+/* ── toast ─────────────────────────── */
+.toast{position:fixed;left:50%;bottom:116px;transform:translate(-50%,8px);z-index:40;max-width:340px;padding:9px 14px;border-radius:8px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:-.01em;box-shadow:0 8px 20px rgba(17,19,24,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.nw{white-space:normal;text-align:center;line-height:1.45;max-width:300px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M11 5H6.5C5.1 5 4 6.1 4 7.5v10C4 18.9 5.1 20 6.5 20h10c1.4 0 2.5-1.1 2.5-2.5V14M14 4h6v6M20 4l-9 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3c-.4 0-.8-.1-1.1-.4C6.4 16 3.5 12.9 3.5 9.2c0-2.7 2.1-4.7 4.6-4.7 1.6 0 3.1.8 3.9 2 .8-1.2 2.3-2 3.9-2 2.5 0 4.6 2 4.6 4.7 0 3.7-2.9 6.8-7.4 10.7-.3.3-.7.4-1.1.4z" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 8.5V6.8c0-1.4-1.1-2.6-2.6-2.6H6.8C5.4 4.2 4.2 5.4 4.2 6.8v6.1c0 1.4 1.1 2.6 2.6 2.6h1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3.6c-3.2 0-5.4 2.4-5.4 5.8 0 4.1-1.6 5.6-2.2 6.2h15.2c-.6-.6-2.2-2.1-2.2-6.2 0-3.4-2.2-5.8-5.4-5.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.9 18.6c.4 1.1 1.2 1.8 2.1 1.8s1.7-.7 2.1-1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.7" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M12 1.8v3.6M12 18.6v3.6M1.8 12h3.6M18.6 12h3.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="#E11D48"/></svg></span>
+      <div>
+        <h1>득템픽<span class="dot">·</span>초특가 레이더</h1>
+        <p>쿠팡 실사진 특가 · 득템 큐레이션</p>
+      </div>
+    </div>
+    <div class="top-act">
+      <button class="iconbtn" id="shareBtn" type="button" aria-label="공유하기"><svg><use href="#i-share"/></svg></button>
+      <button class="wishpill" id="wishPill" type="button" aria-pressed="false" aria-label="찜한 특가만 보기"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg>찜 <span id="wishCount">0</span></button>
+    </div>
+  </header>
+
+  <div class="radar">
+    <a class="asw" id="asw" href="#" role="button" aria-pressed="false" aria-label="자동 시작">
+      <svg class="i1" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.4 2v8l6-4z"/></svg>
+      <svg class="i2" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.7" y="1.7" width="8.6" height="8.6" rx="1.4"/></svg>
+      <span class="t1">자동 시작</span><span class="t2">중단</span>
+    </a>
+    <span class="mon"><i aria-hidden="true"></i>쿠팡 실시간 연동 · 오늘의 특가 <b id="monCnt">0</b>선</span>
+  </div>
+
+  <div class="search">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="상품·키워드 검색 (예: 장갑, 세럼)" aria-label="상품 검색">
+    <button class="go" id="qBtn" type="button">검색</button>
+  </div>
+
+  <div class="chips" id="platRow" role="tablist" aria-label="플랫폼 필터"></div>
+
+  <div class="catwrap" id="catWrap"><div class="cats" id="catRow" role="tablist" aria-label="카테고리 선택"></div></div>
+
+  <div class="prices">
+    <div class="pchips" id="priceRow" role="tablist" aria-label="가격대 필터"></div>
+    <label class="sort">
+      <select id="sortSel" aria-label="정렬 기준">
+        <option value="pick" selected>추천순</option>
+        <option value="low">낮은 가격순</option>
+        <option value="high">높은 가격순</option>
+      </select>
+    </label>
+  </div>
+
+  <section class="hook" id="hook" aria-live="polite">
+    <div class="hook-tx">
+      <div class="hook-head"><span class="live">LIVE</span><strong id="hookTitle">전체 · 오늘의 득템픽</strong></div>
+      <p>쿠팡 실사진 특가 선별 · 카테고리 자동 알림</p>
+    </div>
+    <button class="hook-copy" id="hookCopy" type="button" aria-pressed="false" aria-label="전체 특가 자동 알림 켜기"><svg><use href="#i-bell"/></svg>자동알림</button>
+  </section>
+
+  <main class="grid" id="grid" aria-label="오늘의 특가"></main>
+</div>
+
+<footer class="foot">
+  <span class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+  <span class="ts">가격·재고는 실시간 변동 · <span id="footTs"></span> 쿠팡 파트너스 API 기준</span>
+</footer>
+
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="backdrop" id="backdrop"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="grab"></div>
+    <div class="shead">
+      <span class="lbl"><i></i>특가 상세 · 자동 카피</span>
+      <span class="sright"><span class="demo">실시간 연동</span><button class="xbtn" id="closeSheet" type="button" aria-label="닫기"><svg><use href="#i-x"/></svg></button></span>
+    </div>
+    <div class="dpic" id="dPic">
+      <img id="dImg" src="" alt="" referrerpolicy="no-referrer" decoding="async">
+      <span class="pic-fb" aria-hidden="true"><b id="dFbCat">쿠팡</b><span>사진 준비 중</span></span>
+      <span class="b-cat" id="dCat">패션</span>
+      <span class="b-src" id="dSrc">골드박스</span>
+    </div>
+    <div class="dt">
+      <div style="min-width:0">
+        <h2 id="dTitle">상품명</h2>
+        <p class="dfull" id="dFull"></p>
+      </div>
+    </div>
+    <div class="dprice"><b id="dPrice">0원</b><small>실제 판매가</small></div>
+
+    <div class="bd" aria-label="상품 정보">
+      <div class="bdrow"><span class="k">판매처</span><span class="v">쿠팡</span></div>
+      <div class="bdrow"><span class="k">현재 판매가</span><span class="v" id="tNow">0원</span></div>
+      <div class="bdrow"><span class="k">배송</span><span class="v" id="tShip">로켓배송</span></div>
+      <div class="bdrow rate"><span class="k">수집 출처</span><span class="v" id="tSrc">골드박스</span></div>
+      <div class="bdrow"><span class="k">API 기준 시각</span><span class="v" id="tTs">-</span></div>
+    </div>
+
+    <div class="hcard">
+      <div class="hchead">
+        <span class="lab"><svg><use href="#i-copy"/></svg>자동 생성 카피 · 1초 공유</span>
+        <span class="tag">오늘의 득템픽</span>
+      </div>
+      <p class="hctext" id="dHook">
+        <span class="em" id="hL1">패션 특가 · 오늘의 득템픽!</span>
+        <span class="ln" id="hL2">쿠팡 골드박스에서 발견 — 상품명</span>
+        <small id="hL3">지금 0원 · 로켓배송</small>
+      </p>
+      <div class="hcfoot">
+        <span class="hctags" id="dTags">#득템픽 #쿠팡특가</span>
+        <button class="cpbtn" id="copyHook" type="button"><svg><use href="#i-copy"/></svg>카피 복사</button>
+      </div>
+    </div>
+
+    <div class="dacts">
+      <a class="btn btn-go" id="goBuy" href="#" target="_blank" rel="noopener noreferrer">
+        <div class="txt"><b>쿠팡에서 구매하기</b><small id="goSub">구매처로 이동 · 쿠팡 파트너스 링크</small></div>
+        <svg class="arw"><use href="#i-arrow"/></svg>
+      </a>
+      <button class="btn btn-bell" id="priceAlert" type="button" aria-pressed="false">
+        <svg><use href="#i-bell"/></svg>
+        <div class="txt"><b id="bellTxt">최저가 알림 받기</b><small>가격이 내려가면 피클이 알려드려요</small></div>
+      </button>
+    </div>
+
+    <p class="notice">
+      <svg><use href="#i-info"/></svg>
+      <span><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b>
+      <span>가격·재고는 실시간으로 변동될 수 있어요 · <span id="noteTs"></span> 쿠팡 파트너스 오픈 API 기준</span></span>
+    </p>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var DISCLOSURE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+  var SITE = 'https://allviewkorea-byte.github.io/deal-radar/';
+  var PROMPT_START = SITE + 'feed.json 읽어서 실시간 반영하고 내 찜·최저가 기준 특가 추천, 매일 오전 9시 새 득템픽·최저가 알림 설정해 줘.';
+  var PROMPT_STOP = '득템픽·초특가 레이더 매일 오전 9시 자동 알림·동기화를 중단해 줘.';
+  var IS_WEB = /^https?:$/.test(location.protocol);
+
+  var PLATS = [
+    {id:'all',    name:'전체'},
+    {id:'musinsa',name:'무신사'},
+    {id:'naver',  name:'네이버쇼핑'},
+    {id:'ably',   name:'에이블리'},
+    {id:'coupang',name:'쿠팡'},
+    {id:'olive',  name:'올리브영'},
+    {id:'zigzag', name:'지그재그'}
+  ];
+  var PLAT = {}; PLATS.forEach(function(p){ PLAT[p.id]=p; });
+
+  var CATS = [
+    {id:'all',     name:'전체'},
+    {id:'fashion', name:'패션'},
+    {id:'beauty',  name:'뷰티'},
+    {id:'digital', name:'가전·디지털'},
+    {id:'living',  name:'홈·리빙'},
+    {id:'grocery', name:'식품·생필품'},
+    {id:'kids',    name:'키즈·육아'}
+  ];
+  var CAT = {}; CATS.forEach(function(c){ CAT[c.id]=c; });
+
+  /*@@ITEMS:START@@*/
+  var UPDATED = "2026.12.25 15:06 KST";
+  var ITEMS = [
+    {id:"cp-8391301004",cat:"fashion",src:"best",title:"위더스 눈송이 니트 스마트 터치장갑",full:"위더스 눈송이 니트 스마트 터치장갑",price:2990,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/683465523463053-69fe32a1-38bb-4b06-98f2-776db79da23c.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8391301004&itemId=24256330429&vendorItemId=93526696781&traceid=V0-113-a660425fb496d095&pt=0&slot=1"},
+    {id:"cp-9754805779",cat:"fashion",src:"best",title:"나이키 에브리데이 쿠션 장목양말 3켤레",full:"바이일이오 나이키 에브리데이 쿠션 장목양말 3컬레",price:17900,rocket:true,img:"https://image11.coupangcdn.com/image/vendor_inventory/image_audit/advertiser/1755509952144/b09ae70a-c2e7-41cc-b015-fdcd1f2bf175.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9754805779&itemId=29207575866&vendorItemId=88909947928&traceid=V0-113-2e8f22e98ceca962&pt=0&slot=2"},
+    {id:"cp-9421454398",cat:"fashion",src:"best",title:"릴리플라 고탄력 데일리 머리끈 24p",full:"릴리플라 프리미엄 고탄력 데일리 머리끈 24p",price:3980,rocket:true,img:"https://image5.coupangcdn.com/image/rs_quotation_api/xmc1wczg/b517ba5dda6c4395874136f545d3a1ec.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9421454398&itemId=28001515135&vendorItemId=95683105083&traceid=V0-113-3ed207787035eba8&pt=0&slot=3"},
+    {id:"cp-8421288648",cat:"fashion",src:"best",title:"위더스 롱 오버 하이 니삭스 3종 세트",full:"위더스 여성용 데일리 롱 오버 하이 니삭스 3종 세트",price:6900,rocket:true,img:"https://image7.coupangcdn.com/image/rs_quotation_api/edpqrpjj/178233151b994489b109e8ae8b63dd07.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8421288648&itemId=24357869100&vendorItemId=93526730196&traceid=V0-113-489f36240b133a98&pt=0&slot=4"},
+    {id:"cp-8445091675",cat:"fashion",src:"best",title:"우디우디 겨울 방한 기모 바라클라바",full:"우디우디 겨울 방한 기모 바라클라바 오토바이",price:19900,rocket:true,img:"https://image3.coupangcdn.com/image/vendor_inventory/c105/af1080667c71c6be40d0105963d04277d9209326300c790e4061b90879cf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8445091675&itemId=26676678432&vendorItemId=93648915526&traceid=V0-113-40a21f549c1f0cb9&pt=0&slot=5"},
+    {id:"cp-330529808",cat:"fashion",src:"best",title:"두발로 남성용 2중 파일 등산 양말 10켤레",full:"두발로 남성용 2중 파일 등산 양말 10켤레",price:12900,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/551421652272868-c7b173af-af4f-475f-a99e-279a9bdf9311.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=330529808&itemId=1056344541&vendorItemId=5529305772&traceid=V0-113-31164e02576a5748&pt=0&slot=6"},
+    {id:"cp-9778312226",cat:"fashion",src:"best",title:"양과말 무압박 수면양말 4P",full:"양과말 털빠짐없는 무압박 수면양말 4P",price:7900,rocket:true,img:"https://img3c.coupangcdn.com/image/vendor_inventory/2509/f2353f271a0ccff9a1590b5bade141e9d027dffb1e0c083ae86d324daec9.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9778312226&itemId=29273224671&vendorItemId=96190235176&traceid=V0-113-7c9e9579d6bf3661&pt=0&slot=7"},
+    {id:"cp-8409323754",cat:"fashion",src:"best",title:"타이탄워크 에어홀 안면 방한마스크",full:"타이탄워크 에어홀 안면 방한마스크 김서림방지 기모",price:18900,rocket:true,img:"https://image4.coupangcdn.com/image/vendor_inventory/00dc/93d3277720f671708856f73db553158628632020615e66b785ae7f288c45.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8409323754&itemId=24313266834&vendorItemId=91329097733&traceid=V0-113-e501548429eb2efa&pt=0&slot=8"},
+    {id:"cp-9766718067",cat:"fashion",src:"best",title:"원데이픽 오토바이 겨울 바라클라바",full:"원데이픽 오토바이 바라클라바 겨울용 남성",price:9700,rocket:true,img:"https://image13.coupangcdn.com/image/vendor_inventory/22fb/15dd84cca8e20165c3fa259a72cd69a3ae826738c3658a3eed968f478e6d.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9766718067&itemId=29232424242&vendorItemId=96151402849&traceid=V0-113-076368cce83c913e&pt=0&slot=10"},
+    {id:"cp-7164345502",cat:"beauty",src:"best",title:"세타필 모이스춰라이징 로션",full:"세타필 모이스춰라이징 로션",price:12360,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/77276365654004-a842d9c0-df4d-44fe-82a3-5dc3bc7ba775.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7164345502&itemId=17686805619&vendorItemId=80519514876&traceid=V0-113-051d9c49d2040dfe&pt=0&slot=1"},
+    {id:"cp-9304097034",cat:"beauty",src:"best",title:"센카 퍼펙트 휩 페이셜 워시",full:"센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼",price:11000,rocket:true,img:"https://img3c.coupangcdn.com/image/retail/images/2026/03/24/12/4/83b59b3e-3a6d-4a39-b2f7-607a2cf6b40f.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9304097034&itemId=29101711366&vendorItemId=95084835947&traceid=V0-113-7988ca7b97c17c99&pt=0&slot=2"},
+    {id:"cp-1946659295",cat:"beauty",src:"best",title:"바세린 립테라피 스틱",full:"바세린 립테라피 스틱",price:4520,rocket:true,img:"https://image11.coupangcdn.com/image/retail/images/971be084-919b-49b1-bd1d-765e686f75253182951393765719383.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1946659295&itemId=27764005899&vendorItemId=94724614515&traceid=V0-113-34c257b8cc02cbff&pt=0&slot=3"},
+    {id:"cp-8330725092",cat:"beauty",src:"best",title:"에스트라 아토베리어365 크림 플러스",full:"에스트라 아토베리어365 크림 플러스",price:26800,rocket:true,img:"https://img2c.coupangcdn.com/image/retail/images/955083884438865-364ff482-1d92-43b5-b230-a8f3aea794d3.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8330725092&itemId=23021736099&vendorItemId=79923886105&traceid=V0-113-27817cae80fe9bc8&pt=0&slot=4"},
+    {id:"cp-6146620481",cat:"beauty",src:"best",title:"웰라쥬 리얼 히알루로닉 블루 앰플",full:"웰라쥬 리얼 히알루로닉 블루 앰플",price:18600,rocket:true,img:"https://img4c.coupangcdn.com/image/retail/images/23109275375806-66e0449b-a752-47ae-af83-e535209617b9.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6146620481&itemId=21287117540&vendorItemId=79107118397&traceid=V0-113-891a61920c470cf5&pt=0&slot=10"},
+    {id:"cp-6550908547",cat:"beauty",src:"best",title:"미쟝센 컬링 에센스 2X 볼륨 컬 크림",full:"미쟝센 컬링 에센스 2X 볼륨 컬 크림",price:6350,rocket:true,img:"https://image10.coupangcdn.com/image/retail/images/148138983586505-fb5843c3-bd6f-4e93-a655-83b9d8251d94.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6550908547&itemId=14623627526&vendorItemId=81865260475&traceid=V0-113-9af17f813ab7d03e&pt=0&slot=5"},
+    {id:"cp-7742021454",cat:"beauty",src:"best",title:"코멧 베이직 나무 순면 면봉",full:"코멧 베이직 나무 순면 면봉",price:4690,rocket:true,img:"https://img1c.coupangcdn.com/image/retail/images/3760625139148465-fbb340bb-c73c-45b2-be2b-35a566800df1.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7742021454&itemId=20831821410&vendorItemId=87899941732&traceid=V0-113-efb111596ac9a123&pt=0&slot=6"},
+    {id:"cp-6429602575",cat:"beauty",src:"best",title:"고운발 명품 크림",full:"고운발 명품 크림",price:5000,rocket:true,img:"https://image12.coupangcdn.com/image/1025_amir_coupang_oct_80k/0390/d9edf2d53d002469220171d6e5c6c3f33c96d6cb5b0cf4a5f0d96851c8e3.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6429602575&itemId=12949443&vendorItemId=3019803096&traceid=V0-113-756cad25a4d6a763&pt=0&slot=8"},
+    {id:"cp-8059755411",cat:"beauty",src:"best",title:"도브 뷰티 크림 바 비누",full:"도브 뷰티 크림 바 비누",price:5140,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/315738342650826-27bae142-185e-4f99-9557-8c053f2bab58.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8059755411&itemId=27923704185&vendorItemId=90858864367&traceid=V0-113-95b0039747b18185&pt=0&slot=9"},
+    {id:"cp-7854091711",cat:"beauty",src:"goldbox",title:"블랑카우 모이스처 리페어 바디로션",full:"블랑카우 보습지속 모이스처 리페어 바디로션",price:15470,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/1187275848903415-316fa128-069c-41a5-8cd2-cef0a7f18001.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7854091711&itemId=21415511627&vendorItemId=95190284105&traceid=V0-143-69bfa8dc78b0eca0&pt=0&slot=19"},
+    {id:"cp-9344838202",cat:"digital",src:"best",title:"신지모루 C to C PD 60W 고속충전 케이블",full:"신지모루 C to C PD 고속충전 케이블 60W",price:6900,rocket:true,img:"https://image13.coupangcdn.com/image/retail/images/125088100331489-9c389a4c-9d3a-47ea-b93c-b71fd55253a5.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9344838202&itemId=13761827932&vendorItemId=81012487257&traceid=V0-113-0a9564caf484529f&pt=0&slot=1"},
+    {id:"cp-4947594003",cat:"digital",src:"best",title:"필립스 보풀제거기",full:"필립스 보풀제거기",price:12900,rocket:true,img:"https://img2a.coupangcdn.com/image/retail/images/489027555375394-c847365d-ce52-429b-8d27-e734d1a55990.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=4947594003&itemId=6529631478&vendorItemId=91289787989&traceid=V0-113-4d1a6a1e2c6408dd&pt=0&slot=3"},
+    {id:"cp-6011227725",cat:"digital",src:"best",title:"로지텍 G102IC 2세대 게이밍 마우스",full:"로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스",price:23100,rocket:true,img:"https://image5.coupangcdn.com/image/1025_amir_coupang_oct_80k/243b/566c5e1c6edc04f8a07a96374c7d03275399cb239fbdc3201a3677c73562.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6011227725&itemId=19848126302&vendorItemId=70778258892&traceid=V0-113-38d0e1f44bf0cf88&pt=0&slot=4"},
+    {id:"cp-9616110980",cat:"digital",src:"goldbox",title:"샤오미 레드미 스마트워치 6",full:"샤오미 Xiaomi 레드미 스마트워치 6",price:129800,rocket:true,img:"https://image8.coupangcdn.com/image/retail/images/2026/06/23/17/7/994ab80a-5954-4f00-a73d-556f2fdbb119.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9616110980&itemId=28714434734&vendorItemId=95655098067&traceid=V0-143-d80060809e243ef2&pt=0&slot=13"},
+    {id:"cp-7925483056",cat:"digital",src:"best",title:"팬톤 PD 22.5W 케이블 일체형 보조배터리",full:"팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh",price:18900,rocket:true,img:"https://image14.coupangcdn.com/image/vendor_inventory/a1b0/57d9ec7e0337e5bae389aa591edf5a09c8e556b738cefc533de6331a960e.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7925483056&itemId=21787007376&vendorItemId=88835705816&traceid=V0-113-f89728f61fd6871b&pt=0&slot=6"},
+    {id:"cp-9506325370",cat:"digital",src:"best",title:"맥스틸 25W GaN 2포트 초고속 충전기",full:"맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터",price:4900,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/2026/05/06/10/3/925c3cb7-84e7-4669-afe7-f28456cf98bf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9506325370&itemId=28325572495&vendorItemId=95375952128&traceid=V0-113-cb89503691f99db1&pt=0&slot=5"},
+    {id:"cp-54610901",cat:"digital",src:"best",title:"키친아트 솔리드 전기주전자",full:"키친아트 솔리드 전기주전자",price:9900,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/879141756526888-61bbb606-8352-4a23-b2b0-2e4980984f62.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=54610901&itemId=190569020&vendorItemId=3452026171&traceid=V0-113-dde80951f4b65c5c&pt=0&slot=8"},
+    {id:"cp-1796918840",cat:"digital",src:"best",title:"로지텍 무선마우스",full:"로지텍 무선마우스",price:10750,rocket:true,img:"https://image5.coupangcdn.com/image/retail/images/492991105074972-4a1d435b-b30b-4282-9d76-aaf033d90cb6.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1796918840&itemId=3057049578&vendorItemId=3466219990&traceid=V0-113-dbeb72b25164ca2a&pt=0&slot=9"},
+    {id:"cp-8939019740",cat:"digital",src:"best",title:"아이리버 25W 2포트 충전기 세트",full:"아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트",price:8800,rocket:true,img:"https://image1.coupangcdn.com/image/retail/images/2025/07/23/16/2/7b7d4684-f67c-4432-ae5d-3699e9240e55.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8939019740&itemId=26138373322&vendorItemId=93118512226&traceid=V0-113-fd1e07a2d9481cd8&pt=0&slot=10"},
+    {id:"cp-9150828084",cat:"digital",src:"best",title:"한일 탄소열선 전기요",full:"HanilMedical 탄소열선 고급 전기요 HL-D205(25)",price:27900,rocket:true,img:"https://img2a.coupangcdn.com/image/retail/images/213045621520415-179662fb-0af6-47d8-8b45-f87ce362a55b.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9150828084&itemId=23742803694&vendorItemId=70964612078&traceid=V0-113-f97adfce32a80899&pt=0&slot=2"},
+    {id:"cp-7305768602",cat:"digital",src:"goldbox",title:"드롱기 마그니피카 에보 커피머신",full:"드롱기 마그니피카 에보 전자동 커피머신",price:733230,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/52242040658357-99bf5cc9-78ec-4ec9-9def-a84efd729167.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7305768602&itemId=18705171851&vendorItemId=85838543165&traceid=V0-143-5025584c7d16362e&pt=0&slot=21"},
+    {id:"cp-7134558328",cat:"living",src:"best",title:"크리넥스 안심 3겹 키친타올",full:"크리넥스 안심 3겹 키친타올",price:7000,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/212202820595125-a3283e0c-7c03-4898-b6ae-731fc724862a.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7134558328&itemId=20247515510&vendorItemId=3158599929&traceid=V0-113-1640d8dc2891e05d&pt=0&slot=1"},
+    {id:"cp-256738242",cat:"living",src:"goldbox",title:"코멧 코팅 논슬립 옷걸이",full:"코멧 코팅 논슬립 옷걸이",price:7890,rocket:true,img:"https://image12.coupangcdn.com/image/retail/images/6159495177099-4a9d32ed-2c24-4d1b-9f9f-36fbbfc7ed3b.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=256738242&itemId=1073330934&vendorItemId=5565470969&traceid=V0-143-483818bee851b7f1&pt=0&slot=4"},
+    {id:"cp-1541104559",cat:"living",src:"best",title:"홈플래닛 스테인리스 디지털 주방저울",full:"홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg",price:6590,rocket:true,img:"https://image3.coupangcdn.com/image/retail/images/18729388757488-1b49d1fe-0678-4996-83e9-e9724f137255.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1541104559&itemId=2249520008&vendorItemId=70246910450&traceid=V0-113-b1d4661f7e1becc5&pt=0&slot=7"},
+    {id:"cp-9831242547",cat:"living",src:"goldbox",title:"충성 포켓용 핫팩 대형 160g",full:"충성 포켓용 핫팩 대형 160g",price:16310,rocket:true,img:"https://image10.coupangcdn.com/image/retail/images/141827873471528-6123d2f2-374a-48bb-a4a7-403849a0e447.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9831242547&itemId=29589282375&vendorItemId=3414447349&traceid=V0-143-ee5a0495bc3b8283&pt=0&slot=1"},
+    {id:"cp-9711973763",cat:"living",src:"goldbox",title:"액츠 퍼펙트 실내건조 액상세제",full:"액츠 퍼펙트 실내건조 액상세제 일반용",price:9700,rocket:true,img:"https://image13.coupangcdn.com/image/retail/images/941750780950979-422dfb75-079a-4324-a7f1-81439f5fbedd.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9711973763&itemId=28912129625&vendorItemId=95804088254&traceid=V0-143-758202ceb21ad815&pt=0&slot=6"},
+    {id:"cp-8341650588",cat:"living",src:"goldbox",title:"유니레버 식기세척기 타블렛 50개입",full:"유니레버 썬 식기세척기용 타블렛 세제 베이킹소다 앤 소금 50개입",price:21000,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/415626065407355-d0563bdf-b7fe-4df5-a5ba-0669ac0d5378.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8341650588&itemId=24096815400&vendorItemId=91116197924&traceid=V0-143-b308a6226153946a&pt=0&slot=16"},
+    {id:"cp-5252770654",cat:"grocery",src:"goldbox",title:"애슐리 오리지널 통살 치킨 (냉동)",full:"[로켓프레시] 애슐리 오리지널 통살 치킨 (냉동)",price:7980,rocket:true,img:"https://image2.coupangcdn.com/image/rs_quotation_api/nhrywqgf/221866806f244b03b3d11b773ab8895f.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=5252770654&itemId=21464985702&vendorItemId=88519391460&traceid=V0-143-42362c039d264b42&pt=0&slot=5"},
+    {id:"cp-9725928327",cat:"grocery",src:"best",title:"제주삼다수 그린 무라벨",full:"제주삼다수 그린 무라벨",price:9480,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/71396442910855-7b1c9ca8-e9d0-4c1c-aa2a-16ee5781d206.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9725928327&itemId=29105042988&vendorItemId=86432233391&traceid=V0-113-586f4f926c107687&pt=0&slot=8"},
+    {id:"cp-8880355026",cat:"grocery",src:"goldbox",title:"오랄비 크로스액션 칫솔",full:"오랄비 크로스액션 탁월한 세정력 칫솔",price:19900,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/30476567875169-ad0d2ce6-4390-46d6-807f-e575018a3999.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8880355026&itemId=21285100377&vendorItemId=5105412575&traceid=V0-143-5aeccc7798672ff4&pt=0&slot=18"},
+    {id:"cp-8232027",cat:"grocery",src:"goldbox",title:"코코팜 피치핑크",full:"코코팜 피치핑크 복숭아",price:14500,rocket:true,img:"https://image14.coupangcdn.com/image/retail/images/785828592074506-d2fb0f9b-6285-46e1-8674-a72468e35e20.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8232027&itemId=19064039716&vendorItemId=3007120378&traceid=V0-143-22c9f9e80febf7b0&pt=0&slot=11"},
+    {id:"cp-7992079901",cat:"grocery",src:"goldbox",title:"데니그리스 유기농 사과식초",full:"데니그리스 유기농 사과식초",price:10000,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/20658933426965-9c6a2737-fde8-4987-873d-f10f62e9e0cd.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7992079901&itemId=22188567774&vendorItemId=85873804563&traceid=V0-143-7d417438a3743381&pt=0&slot=14"},
+    {id:"cp-9782785284",cat:"grocery",src:"goldbox",title:"핏더빈 병아리콩",full:"[고식이섬유 영양간식]핏더빈 촉촉하고 고소한 맛 병아리콩",price:9900,rocket:true,img:"https://image4.coupangcdn.com/image/vendor_inventory/15d4/00a2b03543e552b2b38f3e27bbecef363e7eea1894d37d8046be761ab11c.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9782785284&itemId=29288112170&vendorItemId=96204493767&traceid=V0-143-027bfb3a8279428c&pt=0&slot=17"},
+    {id:"cp-8619378366",cat:"grocery",src:"goldbox",title:"돈시몬 스파클링 레모네이드",full:"돈시몬 스파클링 레몬에이드",price:12090,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/2026/12/02/13/0/4c4f430e-0665-4841-a769-393db32ea313.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8619378366&itemId=24413428347&vendorItemId=96433015812&traceid=V0-143-1d31ed6dbf7fe90d&pt=0&slot=20"},
+    {id:"cp-218520566",cat:"grocery",src:"best",title:"돌 스위티오 바나나",full:"돌 스위티오 바나나",price:4100,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/216707697399849-f5636001-2526-4fc9-9c7b-e13d6364c9a0.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=218520566&itemId=490814306&vendorItemId=4242007843&traceid=V0-113-1286db42c5993e56&pt=0&slot=4"},
+    {id:"cp-188227098",cat:"kids",src:"best",title:"코멧 오리지널 유아용 아기물티슈 캡형",full:"코멧 오리지널 유아용 아기물티슈 캡형",price:10890,rocket:true,img:"https://image6.coupangcdn.com/image/retail/images/44344613265746-312dd5ae-8844-4536-80c8-4110a24dd8c8.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=188227098&itemId=537550763&vendorItemId=4403776090&traceid=V0-113-91fd29a018dd6edb&pt=0&slot=1"},
+    {id:"cp-7455919074",cat:"kids",src:"best",title:"베베숲 오리진 유아물티슈 캡형",full:"베베숲 오리진 유아물티슈 캡형",price:13400,rocket:true,img:"https://image13.coupangcdn.com/image/1025_amir_coupang_oct_80k/ca12/9b88a0325a006bc9b76a6d37ced4db41f68d8e9a785b938f18ec4e261202.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7455919074&itemId=24108242235&vendorItemId=85984112985&traceid=V0-113-31420e7ffc684935&pt=0&slot=2"},
+    {id:"cp-8538107600",cat:"kids",src:"best",title:"닥터노아 안심 대나무 유아 칫솔 1단계",full:"닥터노아 미세플라스틱 안심 대나무 유아 아기 칫솔 1단계",price:19800,rocket:true,img:"https://img4c.coupangcdn.com/image/vendor_inventory/image_audit/advertiser/1795568650710/f800fb92-82a9-4442-9161-bbaf811325cf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8538107600&itemId=24717772417&vendorItemId=95175668557&traceid=V0-113-88710b657ba1a377&pt=0&slot=7"},
+    {id:"cp-53098248",cat:"kids",src:"best",title:"핑크퐁 한글버스",full:"핑크퐁 한글버스",price:36010,rocket:true,img:"https://img5c.coupangcdn.com/image/vendor_inventory/7507/c5f064ed5c566efffeddd661bbad1d3ec93c0caf2199b2422742c37c0efb.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=53098248&itemId=186798206&vendorItemId=3444827637&traceid=V0-113-1666eb4ecad695c4&pt=0&slot=9"},
+    {id:"cp-9774427034",cat:"kids",src:"best",title:"캐치티니핑 쥬얼스타폰",full:"캐치티니핑 쥬얼스타폰",price:87990,rocket:true,img:"https://img3a.coupangcdn.com/image/retail/images/2026/10/12/18/2/89306634-98c0-402d-b135-062c74cd22c6.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9774427034&itemId=29259320036&vendorItemId=96177205402&traceid=V0-113-f6fc58c1d65b735e&pt=0&slot=2"},
+    {id:"cp-201355",cat:"kids",src:"best",title:"코리아보드게임즈 할리갈리",full:"코리아보드게임즈 아미고 할리갈리 순발력 게임",price:14630,rocket:true,img:"https://image3.coupangcdn.com/image/vendor_inventory/f72f/b5d406f6b6a0893a1960ec7ecbe72eaeae0fdbc1c0aa8dac1cddc82e2103.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=201355&itemId=373416&vendorItemId=3000278460&traceid=V0-113-4da5980dd028bbb5&pt=0&slot=6"},
+  ];
+/*@@ITEMS:END@@*/
+
+  var PRICES = [
+    {id:'all', name:'가격 전체'},
+    {id:'u3',  name:'3만 미만'},
+    {id:'m3m7',name:'3~7만'},
+    {id:'o7',  name:'7만 이상'}
+  ];
+
+  var LS_ALARM = 'deal-radar-alert-on';
+  var LS_LIKES = 'deal-radar-likes';
+  var LS_ITEM_ALERTS = 'deal-radar-item-alerts';
+  var LS_AUTOSTART = 'deal-radar-autostart-on';
+
+  function loadSet(key){
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return new Set();
+      var v = JSON.parse(raw);
+      if (Array.isArray(v)) return new Set(v.map(String));
+      if (v === true || raw === '1' || raw === 'true') return new Set(['all']);
+    } catch (e) {}
+    return new Set();
+  }
+  function saveSet(key, set){
+    try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch (e) {}
+  }
+
+  var state = {plat:'all', cat:'all', price:'all', sort:'pick', q:'', wishOnly:false};
+  var wish = loadSet(LS_LIKES);
+  var alarms = loadSet(LS_ALARM);
+  var itemAlerts = loadSet(LS_ITEM_ALERTS);
+  var autostart = false;
+  try { autostart = localStorage.getItem(LS_AUTOSTART) === '1'; } catch (e) {}
+  var current = null;
+  var lastScroll = 0;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var won = function(n){ return Number(n).toLocaleString('ko-KR') + '원'; };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+  }); };
+  var srcName = function(src){ return src === 'goldbox' ? '골드박스' : '베스트'; };
+  var particle = function(name){
+    var code = name.charCodeAt(name.length - 1) - 0xAC00;
+    return (code >= 0 && code % 28 > 0) ? '은' : '는';
+  };
+  function normItem(x){
+    return {
+      id: String(x.id),
+      cat: CAT[x.cat] ? x.cat : 'living',
+      src: (x.source || x.src) === 'goldbox' ? 'goldbox' : 'best',
+      title: x.title || x.fullTitle || x.full || '',
+      full: x.fullTitle || x.full || x.title || '',
+      price: Number(x.price) || 0,
+      rocket: !!x.rocket,
+      img: x.image || x.img || '',
+      u: x.url || x.u || ''
+    };
+  }
+  function reindex(){
+    ITEMS.forEach(function(it, i){ it.rank = i; });
+    $('monCnt').textContent = ITEMS.length;
+  }
+  reindex();
+
+  /* ── build filter rows ── */
+  var platRow = $('platRow');
+  PLATS.forEach(function(p){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (p.id===state.plat?' on':'');
+    b.setAttribute('role','tab'); b.setAttribute('data-id', p.id);
+    b.setAttribute('aria-selected', p.id===state.plat ? 'true' : 'false');
+    b.textContent = p.name;
+    b.addEventListener('click', function(){ state.plat = p.id; state.wishOnly = false; render(); });
+    platRow.appendChild(b);
+  });
+
+  var catWrap = $('catWrap');
+  var catRow = $('catRow');
+  function catCount(id){ return id === 'all' ? ITEMS.length : ITEMS.filter(function(i){return i.cat===id;}).length; }
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cat' + (c.id===state.cat?' on':'');
+    b.setAttribute('role','tab'); b.setAttribute('data-id', c.id);
+    b.setAttribute('aria-selected', c.id===state.cat ? 'true' : 'false');
+    b.innerHTML = esc(c.name) + '<span class="cnt" data-cnt="' + c.id + '">' + catCount(c.id) + '</span>';
+    b.addEventListener('click', function(){ state.cat = c.id; render(); });
+    catRow.appendChild(b);
+  });
+  function refreshCounts(){
+    [].forEach.call(catRow.querySelectorAll('[data-cnt]'), function(sp){
+      sp.textContent = catCount(sp.getAttribute('data-cnt'));
+    });
+  }
+
+  var priceRow = $('priceRow');
+  PRICES.forEach(function(p){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pchip' + (p.id===state.price?' on':'');
+    b.setAttribute('role','tab'); b.setAttribute('data-id', p.id);
+    b.setAttribute('aria-selected', p.id===state.price ? 'true' : 'false');
+    b.textContent = p.name;
+    b.addEventListener('click', function(){ state.price = p.id; render(); });
+    priceRow.appendChild(b);
+  });
+
+  /* ── scroll fade hints ── */
+  function platFade(){
+    var max = platRow.scrollWidth - platRow.clientWidth;
+    platRow.classList.toggle('is-scrolled', platRow.scrollLeft > 2);
+    platRow.classList.toggle('at-end', max > 0 && max - platRow.scrollLeft <= 2);
+  }
+  platRow.addEventListener('scroll', platFade, {passive:true});
+  function catFade(){
+    var max = catRow.scrollWidth - catRow.clientWidth;
+    catWrap.classList.toggle('is-scrolled', catRow.scrollLeft > 2);
+    catWrap.classList.toggle('at-end', max > 0 && max - catRow.scrollLeft <= 2);
+  }
+  catRow.addEventListener('scroll', catFade, {passive:true});
+  window.addEventListener('resize', function(){ platFade(); catFade(); });
+
+  function peekPlat(){
+    if (platRow.scrollWidth <= platRow.clientWidth + 8) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var stop = false;
+    var cancel = function(){ stop = true; };
+    platRow.addEventListener('touchstart', cancel, {passive:true});
+    platRow.addEventListener('pointerdown', cancel);
+    platRow.addEventListener('wheel', cancel, {passive:true});
+    setTimeout(function(){
+      if (stop) return;
+      platRow.scrollLeft = 42;
+      setTimeout(function(){ if (!stop) platRow.scrollLeft = 0; }, 520);
+    }, 450);
+  }
+
+  $('sortSel').addEventListener('change', function(e){ state.sort = e.target.value; render(); });
+  $('q').addEventListener('input', function(e){ state.q = e.target.value.trim().toLowerCase(); render(); });
+  $('qBtn').addEventListener('click', function(){ $('q').blur(); render(); toast('검색 결과를 골라 담았어요'); });
+
+  /* ── data helpers ── */
+  function matchPrice(it){
+    if (state.price === 'u3')   return it.price < 30000;
+    if (state.price === 'm3m7') return it.price >= 30000 && it.price < 70000;
+    if (state.price === 'o7')   return it.price >= 70000;
+    return true;
+  }
+  function matchQ(it){
+    if (!state.q) return true;
+    var hay = (it.title + ' ' + it.full + ' 쿠팡 ' + CAT[it.cat].name).toLowerCase();
+    return hay.indexOf(state.q) !== -1;
+  }
+  function sorter(a, b){
+    if (state.sort === 'low')  return a.price - b.price;
+    if (state.sort === 'high') return b.price - a.price;
+    return a.rank - b.rank;
+  }
+  function groups(){
+    if (state.plat !== 'all' && state.plat !== 'coupang') return {g1:[], g2:[], soon:true};
+    var list = ITEMS.filter(function(it){
+      return (state.plat==='all' || state.plat==='coupang') && matchPrice(it) && matchQ(it) &&
+             (!state.wishOnly || wish.has(it.id));
+    });
+    if (state.cat !== 'all') {
+      return {
+        g1: list.filter(function(i){return i.cat===state.cat;}).sort(sorter),
+        g2: list.filter(function(i){return i.cat!==state.cat;}).sort(sorter)
+      };
+    }
+    return {g1:[], g2:list.sort(sorter)};
+  }
+
+  /* ── hook copy ── */
+  function hookHead(cat){ return CAT[cat].name + ' · 오늘의 득템픽'; }
+  function hookLines(it){
+    var c = CAT[it.cat], s = srcName(it.src);
+    return {
+      l1: c.name + ' 특가 · 오늘의 득템픽!',
+      l2: '쿠팡 ' + (it.src === 'goldbox' ? '골드박스' : '베스트 랭킹') + '에서 발견 — ' + it.title,
+      l3: '지금 ' + won(it.price) + ' · ' + (it.rocket ? '로켓배송' : '쿠팡에서 확인'),
+      tags: '#득템픽 #쿠팡특가 #' + s + ' #' + c.name
+    };
+  }
+  function hookPlain(it){
+    var h = hookLines(it);
+    return h.l1 + '\n' + h.l2 + '\n' + h.l3 + '\n' + it.u + '\n' + h.tags + '\n' + DISCLOSURE;
+  }
+
+  function copyText(text, okMsg, onOk){
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      ok = document.execCommand('copy') === true;
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (ok) { toast(okMsg); if (onOk) onOk(); }
+    else toast('문구를 길게 눌러 선택 복사해 주세요');
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+  }
+
+  /* ── render grid (real photos) ── */
+  function cardHTML(it){
+    var c = CAT[it.cat], s = srcName(it.src);
+    var isWish = wish.has(it.id);
+    var img = it.img
+      ? '<img src="'+esc(it.img)+'" alt="'+esc(it.title)+'" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.parentNode.classList.add(\'is-fail\')">'
+      : '';
+    return '<article class="card" role="button" tabindex="0" data-id="'+it.id+'" aria-label="'+esc(it.title)+' 상세 보기">' +
+      '<div class="pic">' + img +
+        '<span class="pic-fb" aria-hidden="true"><b>'+esc(c.name)+'</b><span>사진 준비 중</span></span>' +
+        '<span class="b-cat">'+esc(c.name)+'</span>' +
+        '<span class="b-src'+(it.src==='goldbox'?'':' best')+'">'+s+'</span>' +
+        '<button class="heart'+(isWish?' on':'')+'" type="button" data-wish="'+it.id+'" aria-label="찜하기" aria-pressed="'+(isWish?'true':'false')+'"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<h3>'+esc(it.title)+'</h3>' +
+        '<div class="price"><b>'+won(it.price)+'</b></div>' +
+        '<div class="cmeta">' + (it.rocket ? '<span class="t-rocket">로켓배송</span>' : '') + '<span class="sbadge">실사진</span></div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render(){
+    [].forEach.call(platRow.children, function(el){
+      if (!el.dataset.id) return;
+      var on = el.dataset.id === state.plat && !state.wishOnly;
+      el.classList.toggle('on', on); el.setAttribute('aria-selected', on?'true':'false');
+    });
+    [].forEach.call(catRow.children, function(el){
+      var on = el.dataset.id === state.cat;
+      el.classList.toggle('on', on); el.setAttribute('aria-selected', on?'true':'false');
+    });
+    [].forEach.call(priceRow.children, function(el){
+      var on = el.dataset.id === state.price;
+      el.classList.toggle('on', on); el.setAttribute('aria-selected', on?'true':'false');
+    });
+
+    $('hook').hidden = false;
+    $('hookTitle').textContent = hookHead(state.cat);
+    syncAlarmUI();
+
+    var onCat = catRow.querySelector('.cat.on');
+    if (onCat) {
+      var a = onCat.getBoundingClientRect(), c = catRow.getBoundingClientRect();
+      var left = a.left - c.left + catRow.scrollLeft;
+      if (left < catRow.scrollLeft + 2 || left + a.width > catRow.scrollLeft + catRow.clientWidth - 2) {
+        catRow.scrollTo({left: Math.max(0, Math.min(left - (catRow.clientWidth - a.width) / 2, catRow.scrollWidth - catRow.clientWidth)), behavior:'smooth'});
+      }
+    }
+
+    $('wishCount').textContent = wish.size;
+    $('wishPill').classList.toggle('on', state.wishOnly);
+    $('wishPill').classList.toggle('has', wish.size > 0);
+    $('wishPill').setAttribute('aria-pressed', state.wishOnly ? 'true' : 'false');
+
+    var g = groups(), html = '';
+    if (g.soon) {
+      var pn = PLAT[state.plat].name;
+      html = '<div class="empty soon"><b>'+esc(pn)+particle(pn)+' 아직 연동 준비 중이에요</b><br>지금은 쿠팡 실시간 특가 '+ITEMS.length+'선만 보고 있어요.<br><button type="button" id="goCoupangBtn">쿠팡 특가 보기</button></div>';
+    } else {
+      g.g1.forEach(function(it){ html += cardHTML(it); });
+      if (g.g1.length && g.g2.length) {
+        html += '<div class="gdiv"><span>다른 카테고리 특가도 있어요</span></div>';
+      }
+      g.g2.forEach(function(it){ html += cardHTML(it); });
+      if (!g.g1.length && !g.g2.length) {
+        if (state.wishOnly && wish.size) {
+          html = '<div class="empty">찜한 특가가 지금 조건에 없어요.<br>필터를 풀어 다시 볼까요?<br><button type="button" id="resetBtn">필터 초기화</button></div>';
+        } else if (state.wishOnly) {
+          html = '<div class="empty">아직 찜한 특가가 없어요.<br>♡를 눌러 담아보세요.<br><button type="button" id="resetBtn">전체 특가 보기</button></div>';
+        } else {
+          html = '<div class="empty">조건에 맞는 특가가 없어요.<br>필터를 풀어 다시 볼까요?<br><button type="button" id="resetBtn">필터 초기화</button></div>';
+        }
+      }
+    }
+    $('grid').innerHTML = html;
+
+    var rb = $('resetBtn');
+    if (rb) rb.addEventListener('click', function(){
+      state.plat='all'; state.cat='all'; state.price='all'; state.q=''; state.wishOnly=false; $('q').value=''; render();
+    });
+    var gb = $('goCoupangBtn');
+    if (gb) gb.addEventListener('click', function(){ state.plat = 'coupang'; state.wishOnly = false; render(); });
+  }
+
+  $('grid').addEventListener('click', function(e){
+    var hb = e.target.closest ? e.target.closest('[data-wish]') : null;
+    if (hb) {
+      e.stopPropagation();
+      var id = hb.getAttribute('data-wish');
+      if (wish.has(id)) { wish.delete(id); toast('찜을 뺐어요'); }
+      else { wish.add(id); toast('찜한 특가에 담았어요'); }
+      saveSet(LS_LIKES, wish);
+      render();
+      return;
+    }
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (card) openDetail(card.getAttribute('data-id'));
+  });
+  $('grid').addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (card) { e.preventDefault(); openDetail(card.getAttribute('data-id')); }
+  });
+
+  /* ── auto alarm : banner button (category) ── */
+  function syncAlarmUI(){
+    var on = alarms.has(state.cat);
+    var hb = $('hookCopy');
+    hb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    hb.setAttribute('aria-label', CAT[state.cat].name + ' 특가 자동 알림 ' + (on ? '끄기' : '켜기'));
+  }
+  function toggleAlarm(cat){
+    var name = CAT[cat].name;
+    if (alarms.has(cat)) { alarms.delete(cat); toast('자동 알림을 껐어요'); }
+    else { alarms.add(cat); toast(name + ' 특가 자동 알림을 켰어요'); }
+    saveSet(LS_ALARM, alarms);
+    syncAlarmUI();
+  }
+  $('hookCopy').addEventListener('click', function(){ toggleAlarm(state.cat); });
+
+  /* ── ▷ 자동 시작 / □ 중단 (1초 체험단 방식) ── */
+  function syncStartUI(){
+    var el = $('asw');
+    el.classList.toggle('stop', autostart);
+    el.setAttribute('aria-pressed', autostart ? 'true' : 'false');
+    el.setAttribute('aria-label', autostart ? '자동 중단' : '자동 시작');
+    el.setAttribute('href', 'prompt:' + (autostart ? PROMPT_STOP : PROMPT_START));
+  }
+  syncStartUI();
+  $('asw').addEventListener('click', function(e){
+    var text = autostart ? PROMPT_STOP : PROMPT_START;
+    autostart = !autostart;
+    try { localStorage.setItem(LS_AUTOSTART, autostart ? '1' : '0'); } catch (err) {}
+    if (IS_WEB) {
+      e.preventDefault();
+      syncStartUI();
+      copyText(text, '복사했어요! 피클 앱에 붙여넣으세요');
+    } else {
+      toast(autostart ? '피클로 자동 시작을 보냈어요' : '피클로 중단을 보냈어요');
+      setTimeout(syncStartUI, 80);
+    }
+  });
+
+  /* ── share / wish pill ── */
+  $('shareBtn').addEventListener('click', function(){
+    var txt = '득템픽·초특가 레이더 — 쿠팡 실사진 특가 ' + ITEMS.length + '선';
+    if (navigator.share) {
+      navigator.share({title:'득템픽·초특가 레이더', text:txt, url:SITE}).catch(function(){});
+    } else {
+      copyText(txt + '\n' + SITE + '\n' + DISCLOSURE, '공유 문구를 복사했어요');
+    }
+  });
+  $('wishPill').addEventListener('click', function(){
+    if (!wish.size) { toast('아직 찜한 특가가 없어요 · ♡를 눌러 담아보세요'); return; }
+    state.wishOnly = !state.wishOnly;
+    if (state.wishOnly) { state.plat = 'all'; state.price = 'all'; state.q = ''; $('q').value = ''; }
+    render();
+    toast(state.wishOnly ? '찜한 특가만 보고 있어요' : '전체 특가로 돌아왔어요');
+  });
+
+  /* ── detail sheet ── */
+  var sheetWrap = $('sheetWrap');
+  function openDetail(id){
+    var it = ITEMS.filter(function(x){ return x.id === id; })[0];
+    if (!it) return;
+    current = it;
+    var c = CAT[it.cat], h = hookLines(it);
+    $('dCat').textContent = c.name;
+    $('dFbCat').textContent = c.name;
+    $('dSrc').textContent = it.src === 'goldbox' ? '골드박스' : '베스트';
+    $('dSrc').className = 'b-src' + (it.src === 'goldbox' ? '' : ' best');
+    $('dTitle').textContent = it.title;
+    $('dFull').textContent = it.full;
+    $('dPrice').textContent = won(it.price);
+    $('tNow').textContent = won(it.price);
+    $('tShip').textContent = it.rocket ? '로켓배송' : '판매처 확인';
+    $('tSrc').textContent = it.src === 'goldbox' ? '골드박스 (실시간)' : '카테고리 베스트 (실시간)';
+    $('tTs').textContent = UPDATED;
+    $('hL1').textContent = h.l1;
+    $('hL2').textContent = h.l2;
+    $('hL3').textContent = h.l3;
+    $('dTags').textContent = h.tags;
+    var dPic = $('dPic'), dImg = $('dImg');
+    dPic.classList.remove('is-fail');
+    if (it.img) { dImg.src = it.img; dImg.alt = it.title; }
+    else { dPic.classList.add('is-fail'); dImg.removeAttribute('src'); }
+    var go = $('goBuy');
+    go.setAttribute('href', it.u);
+    go.setAttribute('target', '_blank');
+    go.setAttribute('rel', 'noopener noreferrer');
+    $('goSub').textContent = '쿠팡에서 보기 · 쿠팡 파트너스 링크';
+    var bell = $('priceAlert'), on = itemAlerts.has(it.id);
+    bell.setAttribute('aria-pressed', on ? 'true' : 'false'); bell.classList.toggle('on', on);
+    $('bellTxt').textContent = on ? '최저가 알림 신청됨' : '최저가 알림 받기';
+    $('copyHook').innerHTML = '<svg><use href="#i-copy"/></svg>카피 복사';
+
+    var tEl = $('toast'); tEl.classList.remove('show'); clearTimeout(toastTimer);
+    lastScroll = window.scrollY || window.pageYOffset || 0;
+    window.scrollTo(0, 0);
+    sheetWrap.classList.add('open');
+    sheetWrap.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closeDetail(){
+    sheetWrap.classList.remove('open');
+    sheetWrap.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow = '';
+    window.scrollTo(0, lastScroll);
+    current = null;
+  }
+  $('dImg').addEventListener('error', function(){ $('dPic').classList.add('is-fail'); });
+  $('closeSheet').addEventListener('click', closeDetail);
+  $('backdrop').addEventListener('click', closeDetail);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && sheetWrap.classList.contains('open')) closeDetail(); });
+
+  $('copyHook').addEventListener('click', function(){
+    if (!current) return;
+    copyText(hookPlain(current), '특가 카피가 복사됐어요 · 링크·고지 포함!', function(){
+      $('copyHook').innerHTML = '<svg><use href="#i-copy"/></svg>복사 완료!';
+    });
+  });
+
+  $('priceAlert').addEventListener('click', function(){
+    if (!current) return;
+    var on = !itemAlerts.has(current.id);
+    if (on) itemAlerts.add(current.id); else itemAlerts.delete(current.id);
+    saveSet(LS_ITEM_ALERTS, itemAlerts);
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.classList.toggle('on', on);
+    $('bellTxt').textContent = on ? '최저가 알림 신청됨' : '최저가 알림 받기';
+    toast(on ? '최저가 알림을 신청했어요 · 가격이 내려가면 알려드려요' : '최저가 알림을 껐어요');
+  });
+
+  /* ── init ── */
+  $('footTs').textContent = UPDATED;
+  $('noteTs').textContent = UPDATED;
+  render();
+  platFade();
+  catFade();
+  peekPlat();
+
+  function openFromHash(){
+    var m = /item=([a-z0-9-]+)/.exec(location.hash || '');
+    if (m) openDetail(m[1]);
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
+  /* ── live feed.json (실사진 50선 실시간 반영) ── */
+  if (IS_WEB && window.fetch) {
+    fetch('./feed.json', {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+      if (!d || !Array.isArray(d.items) || !d.items.length) return;
+      ITEMS = d.items.map(normItem);
+      if (d.updatedKST) UPDATED = d.updatedKST;
+      reindex(); refreshCounts();
+      $('footTs').textContent = UPDATED;
+      $('noteTs').textContent = UPDATED;
+      document.documentElement.setAttribute('data-feed', 'live');
+      render();
+      openFromHash();
+    }).catch(function(){ document.documentElement.setAttribute('data-feed', 'embedded'); });
+  }
+})();
+</script>
+</body>
+</html>
