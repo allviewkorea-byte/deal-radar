@@ -23,8 +23,8 @@
   "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "affiliateTag": "AF6410952",
   "counts": { "fashion": 9, "beauty": 10, "digital": 11, "living": 6, "grocery": 8, "kids": 6 },
-  "stats": { "total": 50, "goldbox": 14, "verifiedDiscount": 13, "withDrop": 0, "historyTracked": 89 },
-  "discountSource": "쿠팡 골드박스 공개 표시 정가(줄긋기 가격) · 일반회원가 기준",
+  "stats": { "total": 50, "goldbox": 14, "verifiedDiscount": 20, "pendingCheck": 12, "withDrop": 0, "historyTracked": 89 },
+  "discountSource": "쿠팡 파트너스 Open API 판매가 × 공개 가격기록(랭킹박스·goldbox.today·굿Buy) 표시 정가",
   "discountCheckedAt": "2026-12-25",
   "items": [
     {
@@ -63,7 +63,8 @@
 | `title` | 화면에 보여 주는 짧은 한국어 상품명 |
 | `fullTitle` | 쿠팡 API 원본 상품명 |
 | `price` | 실제 판매가(원) — 쿠팡 파트너스 오픈 API의 `productPrice` |
-| `origPrice` / `discountPct` | **공개 표시 정가로 교차 검증된 상품만** 채워진다. 2026-12-25 기준 13선(모두 골드박스). `discountPct = round((origPrice - price) / origPrice * 100)` |
+| `origPrice` / `discountPct` | **판매가를 공개 가격기록과 대조해 검증된 상품만** 채워진다. 2026-12-25 기준 20선(골드박스 13 + 카테고리 베스트 7, 6개 카테고리 모두). `discountPct = round((origPrice - price) / origPrice * 100)` |
+| `pending` | `true`면 정가는 있으나 판매가 불일치·정가 출처 불일치·정가 뻥튀기 의심·출처가 % 미표시라 **할인% 배지를 보류**한 상품(화면엔 회색 `정가 확인 중`). `origPrice`는 참고 표시값, `discountPct`는 `null`. 2026-12-25 기준 12선 |
 | `wowPrice` | 쿠팡 골드박스에 표시된 와우회원가(참고값, 없으면 `null`) |
 | `prevPrice` / `dropPct` / `dropAmt` | `price_history.json`의 직전 수집가와 비교해 **실제로 내렸을 때만** 값이 들어간다. 첫 기준선 스냅샷(2026-12-25)은 전부 `null` |
 | `appeal` | 카드의 1줄 어필 문구(상품명·구성에서 확인되는 사실만) |
@@ -130,7 +131,7 @@
 | 경로 | 설명 |
 |---|---|
 | `/` (`index.html`) | 실사진 특가 웹 앱. 실시간 `feed.json`을 불러오고 실패 시 내장 50선으로 폴백. 상단 `▷ 자동 시작`/`□ 중단`, 플랫폼 칩, 카테고리 탭 6종, 가격대 필터·정렬, 상세 시트(자동 카피 복사), 찜·최저가 알림. |
-| `/feed.json` | 큐레이션 실사진 특가 50선 (패션·뷰티·가전·디지털 60% / 홈·리빙·식품·생필품·키즈·육아 40%, 골드박스 14선 · 검증 할인율 13선) |
+| `/feed.json` | 큐레이션 실사진 특가 50선 (패션·뷰티·가전·디지털 60% / 홈·리빙·식품·생필품·키즈·육아 40%, 골드박스 14선 · 검증 할인율 20선(6개 카테고리) · 정가 확인 중 12선) |
 | `/llms.txt` | 이 안내서 |
 | `/og-main.png` | OG 공유 카드 이미지 (1200×630) |
 | `/favicon.png`, `/apple-touch-icon.png` | 사이트 아이콘 |
@@ -140,6 +141,6 @@
 - 모든 상품은 쿠팡 파트너스 오픈 API(`products/goldbox`, `products/bestcategories/{id}`)에서 수집한 실제 상품입니다. 예시·가짜 상품 0건.
 - 갱신 스크립트: `work/lowest-deal-app/fetch_coupang.py` → `build_feed_web.py`(price_history.json 자동 스냅샷) → `work/deal-radar-repo/feed.json` → 커밋·푸시.
 - 가격 이력: `work/lowest-deal-app/price_history.json` (`{productId: [{ts, price}, ...]}`) — 매 수집마다 자동으로 쌓이고, 직전 수집가보다 내려가면 `prevPrice · dropPct · dropAmt`가 채워집니다.
-- 검증 할인: `work/lowest-deal-app/verified_discounts.json` — 2026-12-25 쿠팡 골드박스 공개 표시 정가를 공개 미러(goldbox.today · rankingbox.kr) 2곳에서 교차 확인하고, 현재 판매가(일반회원가)와 원 단위까지 일치하는 13선만 담았습니다.
+- 검증 할인: `work/lowest-deal-app/verified_discounts.json` · 검증표 `price_verification.md` — 쿠팡 파트너스 API엔 정상가 필드가 없어, 판매가는 API `productPrice`, 정가는 공개 가격기록(rankingbox.kr · goldbox.today · goodbuy.im)에서 대조하고, 현재 판매가(일반회원가)와 원 단위까지 일치하는 13선만 담았습니다.
 - 가격·재고는 실시간으로 변동될 수 있어요. 각 상품의 `price`는 수집 시점(`fetchedAt`) 기준입니다.
 - 문의·수정 요청은 운영자(득템픽·초특가 레이더)에게 전달해 주세요.
