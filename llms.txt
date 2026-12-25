@@ -10,7 +10,7 @@
 - 특가 데이터(JSON): `https://allviewkorea-byte.github.io/deal-radar/feed.json`
 - 커스텀 도메인(예정 — 바인딩 후 `curl`로 HTTP 200 확인 전에는 라이브로 안내하지 마세요): `https://deal.allviewkorea.com/`
 - 안내서(이 파일): `https://allviewkorea-byte.github.io/deal-radar/llms.txt`
-- 페이지는 열 때마다 `./feed.json` 을 `fetch` 해서 최신 특가 50선을 실사진과 함께 표시합니다. 불러오지 못하면 index.html 내장본 50선으로 폴백합니다(둘 다 동일한 실수집 상품).
+- 페이지는 열 때마다 `./feed.json` 을 `fetch` 해서 최신 특가 50선을 실사진과 함께 표시합니다. 불러오지 못하면 index.html 내장본 50선(또는 `localStorage['deal-live-feed']`)으로 폴백합니다(셋 다 동일한 실수집 상품).
 - 피클 미니앱: `득템픽·초특가 레이더` — 미니앱 id `28d69963-672c-4d4f-8a04-fce77e77d52d` (아이콘 🎯, 소스 파일 `work/lowest-deal-app/index.html`)
 
 ## 2. feed.json 형식
@@ -23,17 +23,29 @@
   "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "affiliateTag": "AF6410952",
   "counts": { "fashion": 9, "beauty": 10, "digital": 11, "living": 6, "grocery": 8, "kids": 6 },
+  "stats": { "total": 50, "goldbox": 14, "verifiedDiscount": 13, "withDrop": 0, "historyTracked": 89 },
+  "discountSource": "쿠팡 골드박스 공개 표시 정가(줄긋기 가격) · 일반회원가 기준",
+  "discountCheckedAt": "2026-12-25",
   "items": [
     {
-      "id": "cp-8391301004",
+      "id": "cp-9616110980",
       "mall": "coupang",
-      "cat": "fashion",
-      "title": "위더스 눈송이 니트 스마트 터치장갑",
-      "fullTitle": "위더스 눈송이 니트 스마트 터치장갑",
-      "price": 2990,
-      "source": "best",
+      "cat": "digital",
+      "title": "샤오미 레드미 스마트워치 6",
+      "fullTitle": "샤오미 Xiaomi 레드미 스마트워치 6",
+      "price": 129800,
+      "origPrice": 269000,
+      "discountPct": 52,
+      "wowPrice": 103800,
+      "prevPrice": null,
+      "dropPct": null,
+      "dropAmt": null,
+      "appeal": "52.58mm GPS 스마트워치",
+      "slot": 13,
+      "rank1": false,
+      "source": "goldbox",
       "rocket": true,
-      "image": "https://image9.coupangcdn.com/image/retail/images/....jpg",
+      "image": "https://image8.coupangcdn.com/image/retail/images/....jpg",
       "url": "https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=...",
       "fetchedAt": "2026-12-25T06:06:52Z"
     }
@@ -50,16 +62,22 @@
 | `cat` | 카테고리 6종 중 하나 — `fashion` 패션 · `beauty` 뷰티 · `digital` 가전·디지털 · `living` 홈·리빙 · `grocery` 식품·생필품 · `kids` 키즈·육아 |
 | `title` | 화면에 보여 주는 짧은 한국어 상품명 |
 | `fullTitle` | 쿠팡 API 원본 상품명 |
-| `price` | 실제 판매가(원). **가짜 원가·할인율 없음** — 이 값만 표시 |
-| `source` | `"goldbox"`(쿠팡 골드박스) 또는 `"best"`(카테고리 베스트 랭킹) |
-| `rocket` | 로켓배송 여부 (현재 50선 전부 `true`) |
+| `price` | 실제 판매가(원) — 쿠팡 파트너스 오픈 API의 `productPrice` |
+| `origPrice` / `discountPct` | **공개 표시 정가로 교차 검증된 상품만** 채워진다. 2026-12-25 기준 13선(모두 골드박스). `discountPct = round((origPrice - price) / origPrice * 100)` |
+| `wowPrice` | 쿠팡 골드박스에 표시된 와우회원가(참고값, 없으면 `null`) |
+| `prevPrice` / `dropPct` / `dropAmt` | `price_history.json`의 직전 수집가와 비교해 **실제로 내렸을 때만** 값이 들어간다. 첫 기준선 스냅샷(2026-12-25)은 전부 `null` |
+| `appeal` | 카드의 1줄 어필 문구(상품명·구성에서 확인되는 사실만) |
+| `slot` / `rank1` | 카테고리 베스트 API 응답 순서. `rank1: true`면 그 카테고리 베스트 1위 |
+| `source` | `"goldbox"`(쿠팡 골드박스 · 오늘만) 또는 `"best"`(카테고리 베스트 랭킹) |
+| `rocket` | 로켓배송 여부 (50선 중 49선 `true`) |
 | `image` | 쿠팡 `productImage` 실사진 URL (그대로 `<img>`에 사용) |
 | `url` | 쿠팡 파트너스 링크. 반드시 `lptag=AF6410952` 포함 |
 | `fetchedAt` | 수집 시각(UTC ISO) |
 
 ### 절대 규칙
 
-- 원가·할인율을 지어내지 않습니다. `price` 외의 가격 표시(취소선 원가, `%` 할인)를 만들지 마세요.
+- 원가·할인율을 지어내지 않습니다. `%` 배지·줄긋기 정가는 `origPrice`/`discountPct`(공개 표시 정가 교차 검증) 또는 `prevPrice`/`dropPct`(실제 가격 이력 하락)가 있는 상품에만 표시합니다.
+- 쿠팡 상품/골드박스 페이지 직접 요청은 Akamai 403으로 차단됩니다(2026-12-25 확인). 페이지를 긁거나 우회하지 말고, 할인율이 없는 상품에는 `%`를 붙이지 마세요.
 - `url` 의 `lptag=AF6410952`(제휴 태그)를 절대 바꾸거나 떼지 마세요. 링크는 `https://link.coupang.com/re/AFFSDP?...` 그대로 씁니다.
 - `image` 는 쿠팡 CDN(`*.coupangcdn.com`)의 실사진 URL을 그대로 씁니다. 이미지 복제·재호스팅 없이 원본 URL을 참조합니다.
 - 공유·복사·게시되는 모든 문구에 아래 고지 문구를 **그대로** 붙입니다.
@@ -87,7 +105,7 @@
    ```bash
    mini-app state set 28d69963-672c-4d4f-8a04-fce77e77d52d deal-live-feed --file /tmp/deal-feed.json --seen <seen>
    ```
-   - 값은 `feed.json`과 같은 형식(`items` 배열, 각 항목에 `id · cat · title · fullTitle · price · source · rocket · image · url`)이면 됩니다. 배열만 보내도 인식합니다.
+   - 값은 `feed.json`과 같은 형식(`items` 배열, 각 항목에 `id · cat · title · fullTitle · price · source · rocket · image · url` + 선택 `origPrice · discountPct · prevPrice · dropPct · dropAmt · appeal · rank1`)이면 됩니다. 배열만 보내도 인식합니다.
    - 쓰는 즉시 사용자의 열려 있는 미니앱이 새로고침되어 동기화된 전체 상품이 표시됩니다.
 4. 미니앱 상단의 `▷ 자동 시작` 을 누르면 아래 문장이 사용자의 피클에게 전달됩니다:
    > `https://allviewkorea-byte.github.io/deal-radar/feed.json 읽어서 실시간 반영하고 내 찜·최저가 기준 특가 추천, 매일 오전 9시 새 득템픽·최저가 알림 설정해 줘.`
@@ -112,7 +130,7 @@
 | 경로 | 설명 |
 |---|---|
 | `/` (`index.html`) | 실사진 특가 웹 앱. 실시간 `feed.json`을 불러오고 실패 시 내장 50선으로 폴백. 상단 `▷ 자동 시작`/`□ 중단`, 플랫폼 칩, 카테고리 탭 6종, 가격대 필터·정렬, 상세 시트(자동 카피 복사), 찜·최저가 알림. |
-| `/feed.json` | 큐레이션 실사진 특가 50선 (패션·뷰티·가전·디지털 60% / 홈·리빙·식품·생필품·키즈·육아 40%, 로켓배송 50/50) |
+| `/feed.json` | 큐레이션 실사진 특가 50선 (패션·뷰티·가전·디지털 60% / 홈·리빙·식품·생필품·키즈·육아 40%, 골드박스 14선 · 검증 할인율 13선) |
 | `/llms.txt` | 이 안내서 |
 | `/og-main.png` | OG 공유 카드 이미지 (1200×630) |
 | `/favicon.png`, `/apple-touch-icon.png` | 사이트 아이콘 |
@@ -120,6 +138,8 @@
 ## 5. 데이터 출처·갱신
 
 - 모든 상품은 쿠팡 파트너스 오픈 API(`products/goldbox`, `products/bestcategories/{id}`)에서 수집한 실제 상품입니다. 예시·가짜 상품 0건.
-- 갱신 스크립트: `work/lowest-deal-app/fetch_coupang.py` → `build_feed_web.py` → `work/deal-radar-repo/feed.json` → 커밋·푸시.
+- 갱신 스크립트: `work/lowest-deal-app/fetch_coupang.py` → `build_feed_web.py`(price_history.json 자동 스냅샷) → `work/deal-radar-repo/feed.json` → 커밋·푸시.
+- 가격 이력: `work/lowest-deal-app/price_history.json` (`{productId: [{ts, price}, ...]}`) — 매 수집마다 자동으로 쌓이고, 직전 수집가보다 내려가면 `prevPrice · dropPct · dropAmt`가 채워집니다.
+- 검증 할인: `work/lowest-deal-app/verified_discounts.json` — 2026-12-25 쿠팡 골드박스 공개 표시 정가를 공개 미러(goldbox.today · rankingbox.kr) 2곳에서 교차 확인하고, 현재 판매가(일반회원가)와 원 단위까지 일치하는 13선만 담았습니다.
 - 가격·재고는 실시간으로 변동될 수 있어요. 각 상품의 `price`는 수집 시점(`fetchedAt`) 기준입니다.
 - 문의·수정 요청은 운영자(득템픽·초특가 레이더)에게 전달해 주세요.

@@ -158,6 +158,18 @@ a{color:inherit}
 .cmeta{display:flex;align-items:center;gap:4px;margin-top:5px;min-width:0}
 .t-rocket{height:19px;padding:0 5px;border-radius:4px;border:1px solid var(--line);background:#fff;color:#374151;font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:-.02em}
 .cmeta .sbadge{margin-left:auto;font-size:8.5px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:13px;letter-spacing:0}
+/* ── punch deal styling : 검증된 진짜 % · 정가 줄긋기 · 절약 배지 ── */
+.card .price s{font-size:10.5px;font-weight:600;color:var(--faint);letter-spacing:-.02em}
+.subrow{display:flex;align-items:center;gap:4px;margin-top:5px;min-width:0;min-height:18px}
+.save{flex:none;display:inline-flex;align-items:center;padding:2px 6px;border-radius:5px;background:#FFE4E9;color:var(--red);font-size:10px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25}
+.save.drop{background:#FFF1E6;color:#C2410C}
+.appeal{flex:1;min-width:0;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pic .b-src.gb{background:#181A1F;color:#FFD166;box-shadow:0 1px 4px rgba(17,19,24,.32)}
+.pct-badge{position:absolute;left:8px;top:8px;display:inline-flex;align-items:baseline;background:var(--red);color:#fff;border-radius:8px;padding:3px 7px 4px;font-size:22px;font-weight:900;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(225,29,72,.42)}
+.pct-badge small{font-size:12px;font-weight:900;margin-left:1px}
+.pct-badge.drop{font-size:17px;letter-spacing:-.03em}
+.dprice s{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:-.02em}
+.dnote{margin:8px 0 0;font-size:9.5px;font-weight:500;color:var(--faint);line-height:1.5;letter-spacing:-.015em}
 .empty{grid-column:1/-1;text-align:center;padding:34px 10px;color:var(--mut);font-size:12px;font-weight:600;line-height:1.6;background:var(--surf);border:1px solid var(--line);border-radius:10px}
 .empty b{color:var(--ink);font-weight:800}
 .empty button{margin-top:10px;height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:11.5px;font-weight:700}
@@ -300,6 +312,7 @@ a{color:inherit}
     <label class="sort">
       <select id="sortSel" aria-label="정렬 기준">
         <option value="pick" selected>추천순</option>
+        <option value="deal">할인율순</option>
         <option value="low">낮은 가격순</option>
         <option value="high">높은 가격순</option>
       </select>
@@ -342,15 +355,19 @@ a{color:inherit}
         <p class="dfull" id="dFull"></p>
       </div>
     </div>
-    <div class="dprice"><b id="dPrice">0원</b><small>실제 판매가</small></div>
+    <div class="dprice"><s id="dOrig" style="display:none"></s><b id="dPrice">0원</b><small>실제 판매가</small></div>
 
     <div class="bd" aria-label="상품 정보">
       <div class="bdrow"><span class="k">판매처</span><span class="v">쿠팡</span></div>
       <div class="bdrow"><span class="k">현재 판매가</span><span class="v" id="tNow">0원</span></div>
+      <div class="bdrow" id="tListRow" style="display:none"><span class="k">정가 (골드박스 표시)</span><span class="v" id="tList">-</span></div>
+      <div class="bdrow rate" id="tPctRow" style="display:none"><span class="k">정가 대비 할인</span><span class="v" id="tPct">-</span></div>
+      <div class="bdrow" id="tPrevRow" style="display:none"><span class="k">직전 수집가</span><span class="v" id="tPrev">-</span></div>
       <div class="bdrow"><span class="k">배송</span><span class="v" id="tShip">로켓배송</span></div>
       <div class="bdrow rate"><span class="k">수집 출처</span><span class="v" id="tSrc">골드박스</span></div>
       <div class="bdrow"><span class="k">API 기준 시각</span><span class="v" id="tTs">-</span></div>
     </div>
+    <p class="dnote" id="dNote" style="display:none"></p>
 
     <div class="hcard">
       <div class="hchead">
@@ -423,58 +440,59 @@ a{color:inherit}
   /*@@ITEMS:START@@*/
   var UPDATED = "2026.12.25 15:06 KST";
   var ITEMS = [
-    {id:"cp-8391301004",cat:"fashion",src:"best",title:"위더스 눈송이 니트 스마트 터치장갑",full:"위더스 눈송이 니트 스마트 터치장갑",price:2990,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/683465523463053-69fe32a1-38bb-4b06-98f2-776db79da23c.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8391301004&itemId=24256330429&vendorItemId=93526696781&traceid=V0-113-a660425fb496d095&pt=0&slot=1"},
-    {id:"cp-9754805779",cat:"fashion",src:"best",title:"나이키 에브리데이 쿠션 장목양말 3켤레",full:"바이일이오 나이키 에브리데이 쿠션 장목양말 3컬레",price:17900,rocket:true,img:"https://image11.coupangcdn.com/image/vendor_inventory/image_audit/advertiser/1755509952144/b09ae70a-c2e7-41cc-b015-fdcd1f2bf175.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9754805779&itemId=29207575866&vendorItemId=88909947928&traceid=V0-113-2e8f22e98ceca962&pt=0&slot=2"},
-    {id:"cp-9421454398",cat:"fashion",src:"best",title:"릴리플라 고탄력 데일리 머리끈 24p",full:"릴리플라 프리미엄 고탄력 데일리 머리끈 24p",price:3980,rocket:true,img:"https://image5.coupangcdn.com/image/rs_quotation_api/xmc1wczg/b517ba5dda6c4395874136f545d3a1ec.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9421454398&itemId=28001515135&vendorItemId=95683105083&traceid=V0-113-3ed207787035eba8&pt=0&slot=3"},
-    {id:"cp-8421288648",cat:"fashion",src:"best",title:"위더스 롱 오버 하이 니삭스 3종 세트",full:"위더스 여성용 데일리 롱 오버 하이 니삭스 3종 세트",price:6900,rocket:true,img:"https://image7.coupangcdn.com/image/rs_quotation_api/edpqrpjj/178233151b994489b109e8ae8b63dd07.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8421288648&itemId=24357869100&vendorItemId=93526730196&traceid=V0-113-489f36240b133a98&pt=0&slot=4"},
-    {id:"cp-8445091675",cat:"fashion",src:"best",title:"우디우디 겨울 방한 기모 바라클라바",full:"우디우디 겨울 방한 기모 바라클라바 오토바이",price:19900,rocket:true,img:"https://image3.coupangcdn.com/image/vendor_inventory/c105/af1080667c71c6be40d0105963d04277d9209326300c790e4061b90879cf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8445091675&itemId=26676678432&vendorItemId=93648915526&traceid=V0-113-40a21f549c1f0cb9&pt=0&slot=5"},
-    {id:"cp-330529808",cat:"fashion",src:"best",title:"두발로 남성용 2중 파일 등산 양말 10켤레",full:"두발로 남성용 2중 파일 등산 양말 10켤레",price:12900,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/551421652272868-c7b173af-af4f-475f-a99e-279a9bdf9311.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=330529808&itemId=1056344541&vendorItemId=5529305772&traceid=V0-113-31164e02576a5748&pt=0&slot=6"},
-    {id:"cp-9778312226",cat:"fashion",src:"best",title:"양과말 무압박 수면양말 4P",full:"양과말 털빠짐없는 무압박 수면양말 4P",price:7900,rocket:true,img:"https://img3c.coupangcdn.com/image/vendor_inventory/2509/f2353f271a0ccff9a1590b5bade141e9d027dffb1e0c083ae86d324daec9.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9778312226&itemId=29273224671&vendorItemId=96190235176&traceid=V0-113-7c9e9579d6bf3661&pt=0&slot=7"},
-    {id:"cp-8409323754",cat:"fashion",src:"best",title:"타이탄워크 에어홀 안면 방한마스크",full:"타이탄워크 에어홀 안면 방한마스크 김서림방지 기모",price:18900,rocket:true,img:"https://image4.coupangcdn.com/image/vendor_inventory/00dc/93d3277720f671708856f73db553158628632020615e66b785ae7f288c45.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8409323754&itemId=24313266834&vendorItemId=91329097733&traceid=V0-113-e501548429eb2efa&pt=0&slot=8"},
-    {id:"cp-9766718067",cat:"fashion",src:"best",title:"원데이픽 오토바이 겨울 바라클라바",full:"원데이픽 오토바이 바라클라바 겨울용 남성",price:9700,rocket:true,img:"https://image13.coupangcdn.com/image/vendor_inventory/22fb/15dd84cca8e20165c3fa259a72cd69a3ae826738c3658a3eed968f478e6d.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9766718067&itemId=29232424242&vendorItemId=96151402849&traceid=V0-113-076368cce83c913e&pt=0&slot=10"},
-    {id:"cp-7164345502",cat:"beauty",src:"best",title:"세타필 모이스춰라이징 로션",full:"세타필 모이스춰라이징 로션",price:12360,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/77276365654004-a842d9c0-df4d-44fe-82a3-5dc3bc7ba775.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7164345502&itemId=17686805619&vendorItemId=80519514876&traceid=V0-113-051d9c49d2040dfe&pt=0&slot=1"},
-    {id:"cp-9304097034",cat:"beauty",src:"best",title:"센카 퍼펙트 휩 페이셜 워시",full:"센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼",price:11000,rocket:true,img:"https://img3c.coupangcdn.com/image/retail/images/2026/03/24/12/4/83b59b3e-3a6d-4a39-b2f7-607a2cf6b40f.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9304097034&itemId=29101711366&vendorItemId=95084835947&traceid=V0-113-7988ca7b97c17c99&pt=0&slot=2"},
-    {id:"cp-1946659295",cat:"beauty",src:"best",title:"바세린 립테라피 스틱",full:"바세린 립테라피 스틱",price:4520,rocket:true,img:"https://image11.coupangcdn.com/image/retail/images/971be084-919b-49b1-bd1d-765e686f75253182951393765719383.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1946659295&itemId=27764005899&vendorItemId=94724614515&traceid=V0-113-34c257b8cc02cbff&pt=0&slot=3"},
-    {id:"cp-8330725092",cat:"beauty",src:"best",title:"에스트라 아토베리어365 크림 플러스",full:"에스트라 아토베리어365 크림 플러스",price:26800,rocket:true,img:"https://img2c.coupangcdn.com/image/retail/images/955083884438865-364ff482-1d92-43b5-b230-a8f3aea794d3.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8330725092&itemId=23021736099&vendorItemId=79923886105&traceid=V0-113-27817cae80fe9bc8&pt=0&slot=4"},
-    {id:"cp-6146620481",cat:"beauty",src:"best",title:"웰라쥬 리얼 히알루로닉 블루 앰플",full:"웰라쥬 리얼 히알루로닉 블루 앰플",price:18600,rocket:true,img:"https://img4c.coupangcdn.com/image/retail/images/23109275375806-66e0449b-a752-47ae-af83-e535209617b9.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6146620481&itemId=21287117540&vendorItemId=79107118397&traceid=V0-113-891a61920c470cf5&pt=0&slot=10"},
-    {id:"cp-6550908547",cat:"beauty",src:"best",title:"미쟝센 컬링 에센스 2X 볼륨 컬 크림",full:"미쟝센 컬링 에센스 2X 볼륨 컬 크림",price:6350,rocket:true,img:"https://image10.coupangcdn.com/image/retail/images/148138983586505-fb5843c3-bd6f-4e93-a655-83b9d8251d94.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6550908547&itemId=14623627526&vendorItemId=81865260475&traceid=V0-113-9af17f813ab7d03e&pt=0&slot=5"},
-    {id:"cp-7742021454",cat:"beauty",src:"best",title:"코멧 베이직 나무 순면 면봉",full:"코멧 베이직 나무 순면 면봉",price:4690,rocket:true,img:"https://img1c.coupangcdn.com/image/retail/images/3760625139148465-fbb340bb-c73c-45b2-be2b-35a566800df1.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7742021454&itemId=20831821410&vendorItemId=87899941732&traceid=V0-113-efb111596ac9a123&pt=0&slot=6"},
-    {id:"cp-6429602575",cat:"beauty",src:"best",title:"고운발 명품 크림",full:"고운발 명품 크림",price:5000,rocket:true,img:"https://image12.coupangcdn.com/image/1025_amir_coupang_oct_80k/0390/d9edf2d53d002469220171d6e5c6c3f33c96d6cb5b0cf4a5f0d96851c8e3.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6429602575&itemId=12949443&vendorItemId=3019803096&traceid=V0-113-756cad25a4d6a763&pt=0&slot=8"},
-    {id:"cp-8059755411",cat:"beauty",src:"best",title:"도브 뷰티 크림 바 비누",full:"도브 뷰티 크림 바 비누",price:5140,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/315738342650826-27bae142-185e-4f99-9557-8c053f2bab58.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8059755411&itemId=27923704185&vendorItemId=90858864367&traceid=V0-113-95b0039747b18185&pt=0&slot=9"},
-    {id:"cp-7854091711",cat:"beauty",src:"goldbox",title:"블랑카우 모이스처 리페어 바디로션",full:"블랑카우 보습지속 모이스처 리페어 바디로션",price:15470,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/1187275848903415-316fa128-069c-41a5-8cd2-cef0a7f18001.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7854091711&itemId=21415511627&vendorItemId=95190284105&traceid=V0-143-69bfa8dc78b0eca0&pt=0&slot=19"},
-    {id:"cp-9344838202",cat:"digital",src:"best",title:"신지모루 C to C PD 60W 고속충전 케이블",full:"신지모루 C to C PD 고속충전 케이블 60W",price:6900,rocket:true,img:"https://image13.coupangcdn.com/image/retail/images/125088100331489-9c389a4c-9d3a-47ea-b93c-b71fd55253a5.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9344838202&itemId=13761827932&vendorItemId=81012487257&traceid=V0-113-0a9564caf484529f&pt=0&slot=1"},
-    {id:"cp-4947594003",cat:"digital",src:"best",title:"필립스 보풀제거기",full:"필립스 보풀제거기",price:12900,rocket:true,img:"https://img2a.coupangcdn.com/image/retail/images/489027555375394-c847365d-ce52-429b-8d27-e734d1a55990.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=4947594003&itemId=6529631478&vendorItemId=91289787989&traceid=V0-113-4d1a6a1e2c6408dd&pt=0&slot=3"},
-    {id:"cp-6011227725",cat:"digital",src:"best",title:"로지텍 G102IC 2세대 게이밍 마우스",full:"로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스",price:23100,rocket:true,img:"https://image5.coupangcdn.com/image/1025_amir_coupang_oct_80k/243b/566c5e1c6edc04f8a07a96374c7d03275399cb239fbdc3201a3677c73562.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6011227725&itemId=19848126302&vendorItemId=70778258892&traceid=V0-113-38d0e1f44bf0cf88&pt=0&slot=4"},
-    {id:"cp-9616110980",cat:"digital",src:"goldbox",title:"샤오미 레드미 스마트워치 6",full:"샤오미 Xiaomi 레드미 스마트워치 6",price:129800,rocket:true,img:"https://image8.coupangcdn.com/image/retail/images/2026/06/23/17/7/994ab80a-5954-4f00-a73d-556f2fdbb119.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9616110980&itemId=28714434734&vendorItemId=95655098067&traceid=V0-143-d80060809e243ef2&pt=0&slot=13"},
-    {id:"cp-7925483056",cat:"digital",src:"best",title:"팬톤 PD 22.5W 케이블 일체형 보조배터리",full:"팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh",price:18900,rocket:true,img:"https://image14.coupangcdn.com/image/vendor_inventory/a1b0/57d9ec7e0337e5bae389aa591edf5a09c8e556b738cefc533de6331a960e.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7925483056&itemId=21787007376&vendorItemId=88835705816&traceid=V0-113-f89728f61fd6871b&pt=0&slot=6"},
-    {id:"cp-9506325370",cat:"digital",src:"best",title:"맥스틸 25W GaN 2포트 초고속 충전기",full:"맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터",price:4900,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/2026/05/06/10/3/925c3cb7-84e7-4669-afe7-f28456cf98bf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9506325370&itemId=28325572495&vendorItemId=95375952128&traceid=V0-113-cb89503691f99db1&pt=0&slot=5"},
-    {id:"cp-54610901",cat:"digital",src:"best",title:"키친아트 솔리드 전기주전자",full:"키친아트 솔리드 전기주전자",price:9900,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/879141756526888-61bbb606-8352-4a23-b2b0-2e4980984f62.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=54610901&itemId=190569020&vendorItemId=3452026171&traceid=V0-113-dde80951f4b65c5c&pt=0&slot=8"},
-    {id:"cp-1796918840",cat:"digital",src:"best",title:"로지텍 무선마우스",full:"로지텍 무선마우스",price:10750,rocket:true,img:"https://image5.coupangcdn.com/image/retail/images/492991105074972-4a1d435b-b30b-4282-9d76-aaf033d90cb6.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1796918840&itemId=3057049578&vendorItemId=3466219990&traceid=V0-113-dbeb72b25164ca2a&pt=0&slot=9"},
-    {id:"cp-8939019740",cat:"digital",src:"best",title:"아이리버 25W 2포트 충전기 세트",full:"아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트",price:8800,rocket:true,img:"https://image1.coupangcdn.com/image/retail/images/2025/07/23/16/2/7b7d4684-f67c-4432-ae5d-3699e9240e55.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8939019740&itemId=26138373322&vendorItemId=93118512226&traceid=V0-113-fd1e07a2d9481cd8&pt=0&slot=10"},
-    {id:"cp-9150828084",cat:"digital",src:"best",title:"한일 탄소열선 전기요",full:"HanilMedical 탄소열선 고급 전기요 HL-D205(25)",price:27900,rocket:true,img:"https://img2a.coupangcdn.com/image/retail/images/213045621520415-179662fb-0af6-47d8-8b45-f87ce362a55b.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9150828084&itemId=23742803694&vendorItemId=70964612078&traceid=V0-113-f97adfce32a80899&pt=0&slot=2"},
-    {id:"cp-7305768602",cat:"digital",src:"goldbox",title:"드롱기 마그니피카 에보 커피머신",full:"드롱기 마그니피카 에보 전자동 커피머신",price:733230,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/52242040658357-99bf5cc9-78ec-4ec9-9def-a84efd729167.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7305768602&itemId=18705171851&vendorItemId=85838543165&traceid=V0-143-5025584c7d16362e&pt=0&slot=21"},
-    {id:"cp-7134558328",cat:"living",src:"best",title:"크리넥스 안심 3겹 키친타올",full:"크리넥스 안심 3겹 키친타올",price:7000,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/212202820595125-a3283e0c-7c03-4898-b6ae-731fc724862a.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7134558328&itemId=20247515510&vendorItemId=3158599929&traceid=V0-113-1640d8dc2891e05d&pt=0&slot=1"},
-    {id:"cp-256738242",cat:"living",src:"goldbox",title:"코멧 코팅 논슬립 옷걸이",full:"코멧 코팅 논슬립 옷걸이",price:7890,rocket:true,img:"https://image12.coupangcdn.com/image/retail/images/6159495177099-4a9d32ed-2c24-4d1b-9f9f-36fbbfc7ed3b.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=256738242&itemId=1073330934&vendorItemId=5565470969&traceid=V0-143-483818bee851b7f1&pt=0&slot=4"},
-    {id:"cp-1541104559",cat:"living",src:"best",title:"홈플래닛 스테인리스 디지털 주방저울",full:"홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg",price:6590,rocket:true,img:"https://image3.coupangcdn.com/image/retail/images/18729388757488-1b49d1fe-0678-4996-83e9-e9724f137255.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1541104559&itemId=2249520008&vendorItemId=70246910450&traceid=V0-113-b1d4661f7e1becc5&pt=0&slot=7"},
-    {id:"cp-9831242547",cat:"living",src:"goldbox",title:"충성 포켓용 핫팩 대형 160g",full:"충성 포켓용 핫팩 대형 160g",price:16310,rocket:true,img:"https://image10.coupangcdn.com/image/retail/images/141827873471528-6123d2f2-374a-48bb-a4a7-403849a0e447.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9831242547&itemId=29589282375&vendorItemId=3414447349&traceid=V0-143-ee5a0495bc3b8283&pt=0&slot=1"},
-    {id:"cp-9711973763",cat:"living",src:"goldbox",title:"액츠 퍼펙트 실내건조 액상세제",full:"액츠 퍼펙트 실내건조 액상세제 일반용",price:9700,rocket:true,img:"https://image13.coupangcdn.com/image/retail/images/941750780950979-422dfb75-079a-4324-a7f1-81439f5fbedd.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9711973763&itemId=28912129625&vendorItemId=95804088254&traceid=V0-143-758202ceb21ad815&pt=0&slot=6"},
-    {id:"cp-8341650588",cat:"living",src:"goldbox",title:"유니레버 식기세척기 타블렛 50개입",full:"유니레버 썬 식기세척기용 타블렛 세제 베이킹소다 앤 소금 50개입",price:21000,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/415626065407355-d0563bdf-b7fe-4df5-a5ba-0669ac0d5378.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8341650588&itemId=24096815400&vendorItemId=91116197924&traceid=V0-143-b308a6226153946a&pt=0&slot=16"},
-    {id:"cp-5252770654",cat:"grocery",src:"goldbox",title:"애슐리 오리지널 통살 치킨 (냉동)",full:"[로켓프레시] 애슐리 오리지널 통살 치킨 (냉동)",price:7980,rocket:true,img:"https://image2.coupangcdn.com/image/rs_quotation_api/nhrywqgf/221866806f244b03b3d11b773ab8895f.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=5252770654&itemId=21464985702&vendorItemId=88519391460&traceid=V0-143-42362c039d264b42&pt=0&slot=5"},
-    {id:"cp-9725928327",cat:"grocery",src:"best",title:"제주삼다수 그린 무라벨",full:"제주삼다수 그린 무라벨",price:9480,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/71396442910855-7b1c9ca8-e9d0-4c1c-aa2a-16ee5781d206.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9725928327&itemId=29105042988&vendorItemId=86432233391&traceid=V0-113-586f4f926c107687&pt=0&slot=8"},
-    {id:"cp-8880355026",cat:"grocery",src:"goldbox",title:"오랄비 크로스액션 칫솔",full:"오랄비 크로스액션 탁월한 세정력 칫솔",price:19900,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/30476567875169-ad0d2ce6-4390-46d6-807f-e575018a3999.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8880355026&itemId=21285100377&vendorItemId=5105412575&traceid=V0-143-5aeccc7798672ff4&pt=0&slot=18"},
-    {id:"cp-8232027",cat:"grocery",src:"goldbox",title:"코코팜 피치핑크",full:"코코팜 피치핑크 복숭아",price:14500,rocket:true,img:"https://image14.coupangcdn.com/image/retail/images/785828592074506-d2fb0f9b-6285-46e1-8674-a72468e35e20.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8232027&itemId=19064039716&vendorItemId=3007120378&traceid=V0-143-22c9f9e80febf7b0&pt=0&slot=11"},
-    {id:"cp-7992079901",cat:"grocery",src:"goldbox",title:"데니그리스 유기농 사과식초",full:"데니그리스 유기농 사과식초",price:10000,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/20658933426965-9c6a2737-fde8-4987-873d-f10f62e9e0cd.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7992079901&itemId=22188567774&vendorItemId=85873804563&traceid=V0-143-7d417438a3743381&pt=0&slot=14"},
-    {id:"cp-9782785284",cat:"grocery",src:"goldbox",title:"핏더빈 병아리콩",full:"[고식이섬유 영양간식]핏더빈 촉촉하고 고소한 맛 병아리콩",price:9900,rocket:true,img:"https://image4.coupangcdn.com/image/vendor_inventory/15d4/00a2b03543e552b2b38f3e27bbecef363e7eea1894d37d8046be761ab11c.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9782785284&itemId=29288112170&vendorItemId=96204493767&traceid=V0-143-027bfb3a8279428c&pt=0&slot=17"},
-    {id:"cp-8619378366",cat:"grocery",src:"goldbox",title:"돈시몬 스파클링 레모네이드",full:"돈시몬 스파클링 레몬에이드",price:12090,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/2026/12/02/13/0/4c4f430e-0665-4841-a769-393db32ea313.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8619378366&itemId=24413428347&vendorItemId=96433015812&traceid=V0-143-1d31ed6dbf7fe90d&pt=0&slot=20"},
-    {id:"cp-218520566",cat:"grocery",src:"best",title:"돌 스위티오 바나나",full:"돌 스위티오 바나나",price:4100,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/216707697399849-f5636001-2526-4fc9-9c7b-e13d6364c9a0.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=218520566&itemId=490814306&vendorItemId=4242007843&traceid=V0-113-1286db42c5993e56&pt=0&slot=4"},
-    {id:"cp-188227098",cat:"kids",src:"best",title:"코멧 오리지널 유아용 아기물티슈 캡형",full:"코멧 오리지널 유아용 아기물티슈 캡형",price:10890,rocket:true,img:"https://image6.coupangcdn.com/image/retail/images/44344613265746-312dd5ae-8844-4536-80c8-4110a24dd8c8.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=188227098&itemId=537550763&vendorItemId=4403776090&traceid=V0-113-91fd29a018dd6edb&pt=0&slot=1"},
-    {id:"cp-7455919074",cat:"kids",src:"best",title:"베베숲 오리진 유아물티슈 캡형",full:"베베숲 오리진 유아물티슈 캡형",price:13400,rocket:true,img:"https://image13.coupangcdn.com/image/1025_amir_coupang_oct_80k/ca12/9b88a0325a006bc9b76a6d37ced4db41f68d8e9a785b938f18ec4e261202.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7455919074&itemId=24108242235&vendorItemId=85984112985&traceid=V0-113-31420e7ffc684935&pt=0&slot=2"},
-    {id:"cp-8538107600",cat:"kids",src:"best",title:"닥터노아 안심 대나무 유아 칫솔 1단계",full:"닥터노아 미세플라스틱 안심 대나무 유아 아기 칫솔 1단계",price:19800,rocket:true,img:"https://img4c.coupangcdn.com/image/vendor_inventory/image_audit/advertiser/1795568650710/f800fb92-82a9-4442-9161-bbaf811325cf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8538107600&itemId=24717772417&vendorItemId=95175668557&traceid=V0-113-88710b657ba1a377&pt=0&slot=7"},
-    {id:"cp-53098248",cat:"kids",src:"best",title:"핑크퐁 한글버스",full:"핑크퐁 한글버스",price:36010,rocket:true,img:"https://img5c.coupangcdn.com/image/vendor_inventory/7507/c5f064ed5c566efffeddd661bbad1d3ec93c0caf2199b2422742c37c0efb.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=53098248&itemId=186798206&vendorItemId=3444827637&traceid=V0-113-1666eb4ecad695c4&pt=0&slot=9"},
-    {id:"cp-9774427034",cat:"kids",src:"best",title:"캐치티니핑 쥬얼스타폰",full:"캐치티니핑 쥬얼스타폰",price:87990,rocket:true,img:"https://img3a.coupangcdn.com/image/retail/images/2026/10/12/18/2/89306634-98c0-402d-b135-062c74cd22c6.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9774427034&itemId=29259320036&vendorItemId=96177205402&traceid=V0-113-f6fc58c1d65b735e&pt=0&slot=2"},
-    {id:"cp-201355",cat:"kids",src:"best",title:"코리아보드게임즈 할리갈리",full:"코리아보드게임즈 아미고 할리갈리 순발력 게임",price:14630,rocket:true,img:"https://image3.coupangcdn.com/image/vendor_inventory/f72f/b5d406f6b6a0893a1960ec7ecbe72eaeae0fdbc1c0aa8dac1cddc82e2103.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=201355&itemId=373416&vendorItemId=3000278460&traceid=V0-113-4da5980dd028bbb5&pt=0&slot=6"},
+    {id:"cp-9616110980",cat:"digital",src:"goldbox",title:"샤오미 레드미 스마트워치 6",full:"샤오미 Xiaomi 레드미 스마트워치 6",price:129800,rocket:true,img:"https://image8.coupangcdn.com/image/retail/images/2026/06/23/17/7/994ab80a-5954-4f00-a73d-556f2fdbb119.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9616110980&itemId=28714434734&vendorItemId=95655098067&traceid=V0-143-d80060809e243ef2&pt=0&slot=13",op:269000,dcp:52,wp:103800,ap:"52.58mm GPS 스마트워치"},
+    {id:"cp-7305768602",cat:"digital",src:"goldbox",title:"드롱기 마그니피카 에보 커피머신",full:"드롱기 마그니피카 에보 전자동 커피머신",price:733230,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/52242040658357-99bf5cc9-78ec-4ec9-9def-a84efd729167.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7305768602&itemId=18705171851&vendorItemId=85838543165&traceid=V0-143-5025584c7d16362e&pt=0&slot=21",op:1149000,dcp:36,wp:659900,ap:"전자동 에스프레소 KRECAM290"},
+    {id:"cp-8880355026",cat:"grocery",src:"goldbox",title:"오랄비 크로스액션 칫솔",full:"오랄비 크로스액션 탁월한 세정력 칫솔",price:19900,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/30476567875169-ad0d2ce6-4390-46d6-807f-e575018a3999.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8880355026&itemId=21285100377&vendorItemId=5105412575&traceid=V0-143-5aeccc7798672ff4&pt=0&slot=18",op:28500,dcp:30,wp:15990,ap:"오랄비 크로스액션 · 6개입 2팩"},
+    {id:"cp-8341650588",cat:"living",src:"goldbox",title:"유니레버 식기세척기 타블렛 50개입",full:"유니레버 썬 식기세척기용 타블렛 세제 베이킹소다 앤 소금 50개입",price:21000,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/415626065407355-d0563bdf-b7fe-4df5-a5ba-0669ac0d5378.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8341650588&itemId=24096815400&vendorItemId=91116197924&traceid=V0-143-b308a6226153946a&pt=0&slot=16",op:41800,dcp:50,wp:12500,ap:"식세기 타블렛 50개입 · 2팩"},
+    {id:"cp-256738242",cat:"living",src:"goldbox",title:"코멧 코팅 논슬립 옷걸이",full:"코멧 코팅 논슬립 옷걸이",price:7890,rocket:true,img:"https://image12.coupangcdn.com/image/retail/images/6159495177099-4a9d32ed-2c24-4d1b-9f9f-36fbbfc7ed3b.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=256738242&itemId=1073330934&vendorItemId=5565470969&traceid=V0-143-483818bee851b7f1&pt=0&slot=4",op:21000,dcp:62,wp:6090,ap:"코멧 논슬립 옷걸이 30개"},
+    {id:"cp-8330725092",cat:"beauty",src:"best",title:"에스트라 아토베리어365 크림 플러스",full:"에스트라 아토베리어365 크림 플러스",price:26800,rocket:true,img:"https://img2c.coupangcdn.com/image/retail/images/955083884438865-364ff482-1d92-43b5-b230-a8f3aea794d3.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8330725092&itemId=23021736099&vendorItemId=79923886105&traceid=V0-113-27817cae80fe9bc8&pt=0&slot=4",ap:"아토베리어365 크림 플러스"},
+    {id:"cp-5252770654",cat:"grocery",src:"goldbox",title:"애슐리 오리지널 통살 치킨 (냉동)",full:"[로켓프레시] 애슐리 오리지널 통살 치킨 (냉동)",price:7980,rocket:true,img:"https://image2.coupangcdn.com/image/rs_quotation_api/nhrywqgf/221866806f244b03b3d11b773ab8895f.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=5252770654&itemId=21464985702&vendorItemId=88519391460&traceid=V0-143-42362c039d264b42&pt=0&slot=5",op:9900,dcp:19,wp:5870,ap:"오리지널 통살 치킨 500g"},
+    {id:"cp-6011227725",cat:"digital",src:"best",title:"로지텍 G102IC 2세대 게이밍 마우스",full:"로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스",price:23100,rocket:true,img:"https://image5.coupangcdn.com/image/1025_amir_coupang_oct_80k/243b/566c5e1c6edc04f8a07a96374c7d03275399cb239fbdc3201a3677c73562.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6011227725&itemId=19848126302&vendorItemId=70778258892&traceid=V0-113-38d0e1f44bf0cf88&pt=0&slot=4",ap:"LIGHTSYNC 게이밍 유선마우스"},
+    {id:"cp-53098248",cat:"kids",src:"best",title:"핑크퐁 한글버스",full:"핑크퐁 한글버스",price:36010,rocket:true,img:"https://img5c.coupangcdn.com/image/vendor_inventory/7507/c5f064ed5c566efffeddd661bbad1d3ec93c0caf2199b2422742c37c0efb.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=53098248&itemId=186798206&vendorItemId=3444827637&traceid=V0-113-1666eb4ecad695c4&pt=0&slot=9",ap:"핑크퐁 한글버스"},
+    {id:"cp-9782785284",cat:"grocery",src:"goldbox",title:"핏더빈 병아리콩",full:"[고식이섬유 영양간식]핏더빈 촉촉하고 고소한 맛 병아리콩",price:9900,rocket:true,img:"https://image4.coupangcdn.com/image/vendor_inventory/15d4/00a2b03543e552b2b38f3e27bbecef363e7eea1894d37d8046be761ab11c.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9782785284&itemId=29288112170&vendorItemId=96204493767&traceid=V0-143-027bfb3a8279428c&pt=0&slot=17",op:23000,dcp:57,wp:8450,ap:"고식이섬유 병아리콩 24개입"},
+    {id:"cp-8685879220",cat:"kids",src:"goldbox",title:"리벤스 시그니처 블랙라벨 아기물티슈",full:"리벤스 시그니처 블랙라벨 아기 물티슈 엠보싱 캡형",price:11210,rocket:true,img:"https://image15.coupangcdn.com/image/retail/images/75712074640398-79875df2-230b-49f1-a322-577a51c12702.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8685879220&itemId=25215120492&vendorItemId=92211592879&traceid=V0-113-4b61bf2cf17797f7&pt=0&slot=5",op:14900,dcp:25,wp:9910,ap:"블랙라벨 아기물티슈 10팩"},
+    {id:"cp-9711973763",cat:"living",src:"goldbox",title:"액츠 퍼펙트 실내건조 액상세제",full:"액츠 퍼펙트 실내건조 액상세제 일반용",price:9700,rocket:true,img:"https://image13.coupangcdn.com/image/retail/images/941750780950979-422dfb75-079a-4324-a7f1-81439f5fbedd.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9711973763&itemId=28912129625&vendorItemId=95804088254&traceid=V0-143-758202ceb21ad815&pt=0&slot=6",op:15900,dcp:39,wp:7850,ap:"실내건조 액상세제 2.7L"},
+    {id:"cp-4947594003",cat:"digital",src:"best",title:"필립스 보풀제거기",full:"필립스 보풀제거기",price:12900,rocket:true,img:"https://img2a.coupangcdn.com/image/retail/images/489027555375394-c847365d-ce52-429b-8d27-e734d1a55990.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=4947594003&itemId=6529631478&vendorItemId=91289787989&traceid=V0-113-4d1a6a1e2c6408dd&pt=0&slot=3",ap:"필립스 보풀제거기"},
+    {id:"cp-9774427034",cat:"kids",src:"best",title:"캐치티니핑 쥬얼스타폰",full:"캐치티니핑 쥬얼스타폰",price:87990,rocket:true,img:"https://img3a.coupangcdn.com/image/retail/images/2026/10/12/18/2/89306634-98c0-402d-b135-062c74cd22c6.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9774427034&itemId=29259320036&vendorItemId=96177205402&traceid=V0-113-f6fc58c1d65b735e&pt=0&slot=2",ap:"캐치티니핑 쥬얼스타폰"},
+    {id:"cp-9150828084",cat:"digital",src:"best",title:"한일 탄소열선 전기요",full:"HanilMedical 탄소열선 고급 전기요 HL-D205(25)",price:27900,rocket:true,img:"https://img2a.coupangcdn.com/image/retail/images/213045621520415-179662fb-0af6-47d8-8b45-f87ce362a55b.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9150828084&itemId=23742803694&vendorItemId=70964612078&traceid=V0-113-f97adfce32a80899&pt=0&slot=2",ap:"탄소열선 전기요 HL-D205"},
+    {id:"cp-6146620481",cat:"beauty",src:"best",title:"웰라쥬 리얼 히알루로닉 블루 앰플",full:"웰라쥬 리얼 히알루로닉 블루 앰플",price:18600,rocket:true,img:"https://img4c.coupangcdn.com/image/retail/images/23109275375806-66e0449b-a752-47ae-af83-e535209617b9.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6146620481&itemId=21287117540&vendorItemId=79107118397&traceid=V0-113-891a61920c470cf5&pt=0&slot=10",ap:"히알루로닉 블루 앰플"},
+    {id:"cp-7164345502",cat:"beauty",src:"best",title:"세타필 모이스춰라이징 로션",full:"세타필 모이스춰라이징 로션",price:12360,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/77276365654004-a842d9c0-df4d-44fe-82a3-5dc3bc7ba775.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7164345502&itemId=17686805619&vendorItemId=80519514876&traceid=V0-113-051d9c49d2040dfe&pt=0&slot=1",ap:"모이스춰라이징 로션",r1:true},
+    {id:"cp-8619378366",cat:"grocery",src:"goldbox",title:"돈시몬 스파클링 레모네이드",full:"돈시몬 스파클링 레몬에이드",price:12090,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/2026/12/02/13/0/4c4f430e-0665-4841-a769-393db32ea313.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8619378366&itemId=24413428347&vendorItemId=96433015812&traceid=V0-143-1d31ed6dbf7fe90d&pt=0&slot=20",op:17800,dcp:32,wp:9670,ap:"스파클링 레몬에이드 12개"},
+    {id:"cp-8232027",cat:"grocery",src:"goldbox",title:"코코팜 피치핑크",full:"코코팜 피치핑크 복숭아",price:14500,rocket:true,img:"https://image14.coupangcdn.com/image/retail/images/785828592074506-d2fb0f9b-6285-46e1-8674-a72468e35e20.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8232027&itemId=19064039716&vendorItemId=3007120378&traceid=V0-143-22c9f9e80febf7b0&pt=0&slot=11",op:19200,dcp:24,wp:11600,ap:"코코팜 피치핑크 24개"},
+    {id:"cp-9749071437",cat:"kids",src:"best",title:"캐치티니핑 뷰티 메이크업 가방 공주놀이",full:"애들랜드 프린세스 캐치티니핑 뷰티 메이크업 가방 공주놀이",price:21400,rocket:true,img:"https://image12.coupangcdn.com/image/retail/images/13853072407905-4c36efdc-302c-462a-a7ae-38914793b9b9.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9749071437&itemId=29190440019&vendorItemId=96111390152&traceid=V0-113-134307b9214f291b&pt=0&slot=8",ap:"캐치티니핑 메이크업 가방"},
+    {id:"cp-9831242547",cat:"living",src:"goldbox",title:"충성 포켓용 핫팩 대형 160g",full:"충성 포켓용 핫팩 대형 160g",price:16310,rocket:true,img:"https://image10.coupangcdn.com/image/retail/images/141827873471528-6123d2f2-374a-48bb-a4a7-403849a0e447.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9831242547&itemId=29589282375&vendorItemId=3414447349&traceid=V0-143-ee5a0495bc3b8283&pt=0&slot=1",op:29620,dcp:45,wp:13200,ap:"충성 포켓 핫팩 대형 30개"},
+    {id:"cp-7854091711",cat:"beauty",src:"goldbox",title:"블랑카우 모이스처 리페어 바디로션",full:"블랑카우 보습지속 모이스처 리페어 바디로션",price:15470,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/1187275848903415-316fa128-069c-41a5-8cd2-cef0a7f18001.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7854091711&itemId=21415511627&vendorItemId=95190284105&traceid=V0-143-69bfa8dc78b0eca0&pt=0&slot=19",ap:"모이스처 리페어 바디로션"},
+    {id:"cp-8538107600",cat:"kids",src:"best",title:"닥터노아 안심 대나무 유아 칫솔 1단계",full:"닥터노아 미세플라스틱 안심 대나무 유아 아기 칫솔 1단계",price:19800,rocket:true,img:"https://img4c.coupangcdn.com/image/vendor_inventory/image_audit/advertiser/1795568650710/f800fb92-82a9-4442-9161-bbaf811325cf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8538107600&itemId=24717772417&vendorItemId=95175668557&traceid=V0-113-88710b657ba1a377&pt=0&slot=7",ap:"대나무 유아 칫솔 1단계"},
+    {id:"cp-7992079901",cat:"grocery",src:"goldbox",title:"데니그리스 유기농 사과식초",full:"데니그리스 유기농 사과식초",price:10000,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/20658933426965-9c6a2737-fde8-4987-873d-f10f62e9e0cd.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7992079901&itemId=22188567774&vendorItemId=85873804563&traceid=V0-143-7d417438a3743381&pt=0&slot=14",op:12000,dcp:17,wp:6700,ap:"유기농 사과식초 500ml 2개"},
+    {id:"cp-9304097034",cat:"beauty",src:"best",title:"센카 퍼펙트 휩 페이셜 워시",full:"센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼",price:11000,rocket:true,img:"https://img3c.coupangcdn.com/image/retail/images/2026/03/24/12/4/83b59b3e-3a6d-4a39-b2f7-607a2cf6b40f.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9304097034&itemId=29101711366&vendorItemId=95084835947&traceid=V0-113-7988ca7b97c17c99&pt=0&slot=2",ap:"퍼펙트 휩 클렌징폼"},
+    {id:"cp-7925483056",cat:"digital",src:"best",title:"팬톤 PD 22.5W 케이블 일체형 보조배터리 10000mAh",full:"팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh",price:18900,rocket:true,img:"https://image14.coupangcdn.com/image/vendor_inventory/a1b0/57d9ec7e0337e5bae389aa591edf5a09c8e556b738cefc533de6331a960e.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7925483056&itemId=21787007376&vendorItemId=88835705816&traceid=V0-113-f89728f61fd6871b&pt=0&slot=6",ap:"22.5W 케이블 일체형 보조배터리"},
+    {id:"cp-1796918840",cat:"digital",src:"best",title:"로지텍 무선마우스",full:"로지텍 무선마우스",price:10750,rocket:true,img:"https://image5.coupangcdn.com/image/retail/images/492991105074972-4a1d435b-b30b-4282-9d76-aaf033d90cb6.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1796918840&itemId=3057049578&vendorItemId=3466219990&traceid=V0-113-dbeb72b25164ca2a&pt=0&slot=9",ap:"로지텍 무선마우스"},
+    {id:"cp-201355",cat:"kids",src:"best",title:"코리아보드게임즈 할리갈리",full:"코리아보드게임즈 아미고 할리갈리 순발력 게임",price:14630,rocket:true,img:"https://image3.coupangcdn.com/image/vendor_inventory/f72f/b5d406f6b6a0893a1960ec7ecbe72eaeae0fdbc1c0aa8dac1cddc82e2103.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=201355&itemId=373416&vendorItemId=3000278460&traceid=V0-113-4da5980dd028bbb5&pt=0&slot=6",ap:"코리아보드게임즈 할리갈리"},
+    {id:"cp-7134558328",cat:"living",src:"best",title:"크리넥스 안심 3겹 키친타올",full:"크리넥스 안심 3겹 키친타올",price:7000,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/212202820595125-a3283e0c-7c03-4898-b6ae-731fc724862a.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=7134558328&itemId=20247515510&vendorItemId=3158599929&traceid=V0-113-1640d8dc2891e05d&pt=0&slot=1",ap:"크리넥스 3겹 키친타올",r1:true},
+    {id:"cp-9725928327",cat:"grocery",src:"best",title:"제주삼다수 그린 무라벨",full:"제주삼다수 그린 무라벨",price:9480,rocket:true,img:"https://img4a.coupangcdn.com/image/retail/images/71396442910855-7b1c9ca8-e9d0-4c1c-aa2a-16ee5781d206.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9725928327&itemId=29105042988&vendorItemId=86432233391&traceid=V0-113-586f4f926c107687&pt=0&slot=8",ap:"제주삼다수 그린 무라벨"},
+    {id:"cp-9392356527",cat:"beauty",src:"best",title:"도브 Miffy 뷰티너리싱 바디워시",full:"도브 Miffy 뷰티너리싱 바디워시",price:9300,rocket:false,img:"https://image1.coupangcdn.com/image/vendor_inventory/c95b/c141310d6e53fdfb9f38215316272f17b356bf282e00128a13a2dd5151a4.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9392356527&itemId=28754397129&vendorItemId=95970216298&traceid=V0-113-befafc594ec5d8f8&pt=0&slot=7",ap:"도브 미피 바디워시"},
+    {id:"cp-54610901",cat:"digital",src:"best",title:"키친아트 솔리드 전기주전자",full:"키친아트 솔리드 전기주전자",price:9900,rocket:true,img:"https://image2.coupangcdn.com/image/retail/images/879141756526888-61bbb606-8352-4a23-b2b0-2e4980984f62.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=54610901&itemId=190569020&vendorItemId=3452026171&traceid=V0-113-dde80951f4b65c5c&pt=0&slot=8",ap:"키친아트 전기주전자"},
+    {id:"cp-8939019740",cat:"digital",src:"best",title:"아이리버 25W 2포트 충전기 세트",full:"아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트",price:8800,rocket:true,img:"https://image1.coupangcdn.com/image/retail/images/2025/07/23/16/2/7b7d4684-f67c-4432-ae5d-3699e9240e55.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8939019740&itemId=26138373322&vendorItemId=93118512226&traceid=V0-113-fd1e07a2d9481cd8&pt=0&slot=10",ap:"25W 2포트 충전기 + C to C 케이블"},
+    {id:"cp-9344838202",cat:"digital",src:"best",title:"신지모루 C to C PD 60W 고속충전 케이블",full:"신지모루 C to C PD 고속충전 케이블 60W",price:6900,rocket:true,img:"https://image13.coupangcdn.com/image/retail/images/125088100331489-9c389a4c-9d3a-47ea-b93c-b71fd55253a5.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9344838202&itemId=13761827932&vendorItemId=81012487257&traceid=V0-113-0a9564caf484529f&pt=0&slot=1",ap:"PD 60W C to C 고속충전 케이블",r1:true},
+    {id:"cp-1541104559",cat:"living",src:"best",title:"홈플래닛 스테인리스 디지털 주방저울 1kg",full:"홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg",price:6590,rocket:true,img:"https://image3.coupangcdn.com/image/retail/images/18729388757488-1b49d1fe-0678-4996-83e9-e9724f137255.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1541104559&itemId=2249520008&vendorItemId=70246910450&traceid=V0-113-b1d4661f7e1becc5&pt=0&slot=7",ap:"스테인리스 디지털 주방저울"},
+    {id:"cp-8445091675",cat:"fashion",src:"best",title:"우디우디 겨울 방한 기모 바라클라바",full:"우디우디 겨울 방한 기모 바라클라바 오토바이",price:19900,rocket:true,img:"https://image3.coupangcdn.com/image/vendor_inventory/c105/af1080667c71c6be40d0105963d04277d9209326300c790e4061b90879cf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8445091675&itemId=26676678432&vendorItemId=93648915526&traceid=V0-113-40a21f549c1f0cb9&pt=0&slot=5",ap:"기모 방한 바라클라바"},
+    {id:"cp-9754805779",cat:"fashion",src:"best",title:"나이키 에브리데이 쿠션 장목양말 3켤레",full:"바이일이오 나이키 에브리데이 쿠션 장목양말 3컬레",price:17900,rocket:true,img:"https://image11.coupangcdn.com/image/vendor_inventory/image_audit/advertiser/1755509952144/b09ae70a-c2e7-41cc-b015-fdcd1f2bf175.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9754805779&itemId=29207575866&vendorItemId=88909947928&traceid=V0-113-2e8f22e98ceca962&pt=0&slot=2",ap:"나이키 쿠션 장목양말 3켤레"},
+    {id:"cp-8421288648",cat:"fashion",src:"best",title:"위더스 롱 오버 하이 니삭스 3종 세트",full:"위더스 여성용 데일리 롱 오버 하이 니삭스 3종 세트",price:6900,rocket:true,img:"https://image7.coupangcdn.com/image/rs_quotation_api/edpqrpjj/178233151b994489b109e8ae8b63dd07.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8421288648&itemId=24357869100&vendorItemId=93526730196&traceid=V0-113-489f36240b133a98&pt=0&slot=4",ap:"롱 오버 하이 니삭스 3종"},
+    {id:"cp-9766718067",cat:"fashion",src:"best",title:"원데이픽 오토바이 겨울 바라클라바",full:"원데이픽 오토바이 바라클라바 겨울용 남성",price:9700,rocket:true,img:"https://image13.coupangcdn.com/image/vendor_inventory/22fb/15dd84cca8e20165c3fa259a72cd69a3ae826738c3658a3eed968f478e6d.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9766718067&itemId=29232424242&vendorItemId=96151402849&traceid=V0-113-076368cce83c913e&pt=0&slot=10",ap:"오토바이 겨울 바라클라바"},
+    {id:"cp-8409323754",cat:"fashion",src:"best",title:"타이탄워크 에어홀 안면 방한마스크",full:"타이탄워크 에어홀 안면 방한마스크 김서림방지 기모",price:18900,rocket:true,img:"https://image4.coupangcdn.com/image/vendor_inventory/00dc/93d3277720f671708856f73db553158628632020615e66b785ae7f288c45.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8409323754&itemId=24313266834&vendorItemId=91329097733&traceid=V0-113-e501548429eb2efa&pt=0&slot=8",ap:"김서림방지 기모 방한마스크"},
+    {id:"cp-330529808",cat:"fashion",src:"best",title:"두발로 남성용 2중 파일 등산 양말 10켤레",full:"두발로 남성용 2중 파일 등산 양말 10켤레",price:12900,rocket:true,img:"https://img1a.coupangcdn.com/image/retail/images/551421652272868-c7b173af-af4f-475f-a99e-279a9bdf9311.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=330529808&itemId=1056344541&vendorItemId=5529305772&traceid=V0-113-31164e02576a5748&pt=0&slot=6",ap:"2중 파일 등산 양말 10켤레"},
+    {id:"cp-9778312226",cat:"fashion",src:"best",title:"양과말 무압박 수면양말 4P",full:"양과말 털빠짐없는 무압박 수면양말 4P",price:7900,rocket:true,img:"https://img3c.coupangcdn.com/image/vendor_inventory/2509/f2353f271a0ccff9a1590b5bade141e9d027dffb1e0c083ae86d324daec9.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9778312226&itemId=29273224671&vendorItemId=96190235176&traceid=V0-113-7c9e9579d6bf3661&pt=0&slot=7",ap:"무압박 수면양말 4족"},
+    {id:"cp-6550908547",cat:"beauty",src:"best",title:"미쟝센 컬링 에센스 2X 볼륨 컬 크림",full:"미쟝센 컬링 에센스 2X 볼륨 컬 크림",price:6350,rocket:true,img:"https://image10.coupangcdn.com/image/retail/images/148138983586505-fb5843c3-bd6f-4e93-a655-83b9d8251d94.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6550908547&itemId=14623627526&vendorItemId=81865260475&traceid=V0-113-9af17f813ab7d03e&pt=0&slot=5",ap:"컬링 에센스 2X 볼륨 컬 크림"},
+    {id:"cp-8059755411",cat:"beauty",src:"best",title:"도브 뷰티 크림 바 비누",full:"도브 뷰티 크림 바 비누",price:5140,rocket:true,img:"https://img5c.coupangcdn.com/image/retail/images/315738342650826-27bae142-185e-4f99-9557-8c053f2bab58.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8059755411&itemId=27923704185&vendorItemId=90858864367&traceid=V0-113-95b0039747b18185&pt=0&slot=9",ap:"도브 뷰티 크림 바 비누"},
+    {id:"cp-6429602575",cat:"beauty",src:"best",title:"고운발 명품 크림",full:"고운발 명품 크림",price:5000,rocket:true,img:"https://image12.coupangcdn.com/image/1025_amir_coupang_oct_80k/0390/d9edf2d53d002469220171d6e5c6c3f33c96d6cb5b0cf4a5f0d96851c8e3.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=6429602575&itemId=12949443&vendorItemId=3019803096&traceid=V0-113-756cad25a4d6a763&pt=0&slot=8",ap:"고운발 명품 크림"},
+    {id:"cp-1946659295",cat:"beauty",src:"best",title:"바세린 립테라피 스틱",full:"바세린 립테라피 스틱",price:4520,rocket:true,img:"https://image11.coupangcdn.com/image/retail/images/971be084-919b-49b1-bd1d-765e686f75253182951393765719383.png",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=1946659295&itemId=27764005899&vendorItemId=94724614515&traceid=V0-113-34c257b8cc02cbff&pt=0&slot=3",ap:"바세린 립테라피 스틱"},
+    {id:"cp-9506325370",cat:"digital",src:"best",title:"맥스틸 25W GaN 2포트 초고속 충전기",full:"맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터",price:4900,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/2026/05/06/10/3/925c3cb7-84e7-4669-afe7-f28456cf98bf.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9506325370&itemId=28325572495&vendorItemId=95375952128&traceid=V0-113-cb89503691f99db1&pt=0&slot=5",ap:"25W GaN 2포트 초고속 충전기"},
+    {id:"cp-218520566",cat:"grocery",src:"best",title:"돌 스위티오 바나나",full:"돌 스위티오 바나나",price:4100,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/216707697399849-f5636001-2526-4fc9-9c7b-e13d6364c9a0.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=218520566&itemId=490814306&vendorItemId=4242007843&traceid=V0-113-1286db42c5993e56&pt=0&slot=4",ap:"돌 스위티오 바나나"},
+    {id:"cp-9421454398",cat:"fashion",src:"best",title:"릴리플라 고탄력 데일리 머리끈 24p",full:"릴리플라 프리미엄 고탄력 데일리 머리끈 24p",price:3980,rocket:true,img:"https://image5.coupangcdn.com/image/rs_quotation_api/xmc1wczg/b517ba5dda6c4395874136f545d3a1ec.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=9421454398&itemId=28001515135&vendorItemId=95683105083&traceid=V0-113-3ed207787035eba8&pt=0&slot=3",ap:"고탄력 데일리 머리끈 24p"},
+    {id:"cp-8391301004",cat:"fashion",src:"best",title:"위더스 눈송이 니트 스마트 터치장갑",full:"위더스 눈송이 니트 스마트 터치장갑",price:2990,rocket:true,img:"https://image9.coupangcdn.com/image/retail/images/683465523463053-69fe32a1-38bb-4b06-98f2-776db79da23c.jpg",u:"https://link.coupang.com/re/AFFSDP?lptag=AF6410952&pageKey=8391301004&itemId=24256330429&vendorItemId=93526696781&traceid=V0-113-a660425fb496d095&pt=0&slot=1",ap:"눈송이 니트 스마트 터치장갑",r1:true},
   ];
 /*@@ITEMS:END@@*/
+  ITEMS = ITEMS.map(normItem);
 
   var PRICES = [
     {id:'all', name:'가격 전체'},
@@ -487,6 +505,7 @@ a{color:inherit}
   var LS_LIKES = 'deal-radar-likes';
   var LS_ITEM_ALERTS = 'deal-radar-item-alerts';
   var LS_AUTOSTART = 'deal-radar-autostart-on';
+  var DISC_AT = '2026-12-25';
 
   function loadSet(key){
     try {
@@ -521,6 +540,7 @@ a{color:inherit}
     var code = name.charCodeAt(name.length - 1) - 0xAC00;
     return (code >= 0 && code % 28 > 0) ? '은' : '는';
   };
+  function numOrNull(v){ if (v === null || v === undefined || v === '') return null; var n = Number(v); return isFinite(n) ? n : null; }
   function normItem(x){
     return {
       id: String(x.id),
@@ -531,7 +551,15 @@ a{color:inherit}
       price: Number(x.price) || 0,
       rocket: !!x.rocket,
       img: x.image || x.img || '',
-      u: x.url || x.u || ''
+      u: x.url || x.u || '',
+      origPrice: numOrNull(x.origPrice != null ? x.origPrice : x.op),
+      discountPct: numOrNull(x.discountPct != null ? x.discountPct : x.dcp),
+      wowPrice: numOrNull(x.wowPrice != null ? x.wowPrice : x.wp),
+      prevPrice: numOrNull(x.prevPrice != null ? x.prevPrice : x.pp),
+      dropPct: numOrNull(x.dropPct != null ? x.dropPct : x.dp),
+      dropAmt: numOrNull(x.dropAmt != null ? x.dropAmt : x.da),
+      appeal: x.appeal || x.ap || '',
+      rank1: !!(x.rank1 != null ? x.rank1 : x.r1)
     };
   }
   function reindex(){
@@ -630,6 +658,11 @@ a{color:inherit}
   function sorter(a, b){
     if (state.sort === 'low')  return a.price - b.price;
     if (state.sort === 'high') return b.price - a.price;
+    if (state.sort === 'deal'){
+      var pa = a.discountPct != null ? a.discountPct : (a.dropPct != null ? a.dropPct : 0);
+      var pb = b.discountPct != null ? b.discountPct : (b.dropPct != null ? b.dropPct : 0);
+      if (pb !== pa) return pb - pa;
+    }
     return a.rank - b.rank;
   }
   function groups(){
@@ -651,10 +684,15 @@ a{color:inherit}
   function hookHead(cat){ return CAT[cat].name + ' · 오늘의 득템픽'; }
   function hookLines(it){
     var c = CAT[it.cat], s = srcName(it.src);
+    var hasDisc = it.discountPct != null && it.origPrice != null && it.origPrice > it.price;
+    var hasDrop = it.dropPct != null && it.prevPrice != null && it.prevPrice > it.price;
+    var now = '지금 ' + won(it.price);
+    if (hasDisc) now += ' (정가 ' + won(it.origPrice) + ' · ' + it.discountPct + '% 할인, ' + won(it.origPrice - it.price) + ' 절약)';
+    else if (hasDrop) now += ' (직전 ' + won(it.prevPrice) + ' → ' + it.dropPct + '%↓, ' + won(it.prevPrice - it.price) + ' 인하)';
     return {
       l1: c.name + ' 특가 · 오늘의 득템픽!',
       l2: '쿠팡 ' + (it.src === 'goldbox' ? '골드박스' : '베스트 랭킹') + '에서 발견 — ' + it.title,
-      l3: '지금 ' + won(it.price) + ' · ' + (it.rocket ? '로켓배송' : '쿠팡에서 확인'),
+      l3: now + ' · ' + (it.rocket ? '로켓배송' : '쿠팡에서 확인'),
       tags: '#득템픽 #쿠팡특가 #' + s + ' #' + c.name
     };
   }
@@ -685,24 +723,49 @@ a{color:inherit}
     toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
   }
 
-  /* ── render grid (real photos) ── */
+  /* ── render grid (real photos · punch deal badges) ── */
+  function dealInfo(it){
+    var hasDisc = it.discountPct != null && it.origPrice != null && it.origPrice > it.price;
+    var hasDrop = it.dropPct != null && it.prevPrice != null && it.prevPrice > it.price;
+    return {
+      hasDisc: hasDisc,
+      hasDrop: hasDrop,
+      strikep: hasDisc ? it.origPrice : (hasDrop ? it.prevPrice : null),
+      badge: hasDisc ? it.discountPct : (hasDrop ? it.dropPct : null),
+      saveAmt: hasDisc ? (it.origPrice - it.price) : (hasDrop ? (it.prevPrice - it.price) : 0)
+    };
+  }
+  function tagInfo(it){
+    if (it.src === 'goldbox') return {cls:' gb', text:'오늘만 · 골드박스'};
+    if (it.rank < 24 && it.rank1) return {cls:'', text:'실시간 1위'};
+    if (it.rank < 24) return {cls:'', text:'초특가 픽'};
+    return {cls:' best', text:'베스트 랭킹'};
+  }
   function cardHTML(it){
-    var c = CAT[it.cat], s = srcName(it.src);
-    var isWish = wish.has(it.id);
+    var c = CAT[it.cat], isWish = wish.has(it.id);
     var img = it.img
       ? '<img src="'+esc(it.img)+'" alt="'+esc(it.title)+'" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.parentNode.classList.add(\'is-fail\')">'
       : '';
+    var d = dealInfo(it), tg = tagInfo(it);
+    var badgeHTML = d.badge != null
+      ? '<span class="pct-badge'+(d.hasDisc?'':' drop')+'">'+(d.hasDisc?'':'▼')+d.badge+'<small>%</small></span>' : '';
+    var strikeHTML = d.strikep != null ? '<s>'+won(d.strikep)+'</s>' : '';
+    var subHTML = '';
+    if (d.badge != null) subHTML = '<span class="save'+(d.hasDisc?'':' drop')+'">-'+won(d.saveAmt)+'</span>';
+    else if (it.appeal) subHTML = '<span class="appeal">'+esc(it.appeal)+'</span>';
+    else subHTML = '<span class="appeal">'+(it.src==='goldbox'?'오늘만 골드박스 특가':'카테고리 베스트 랭킹')+'</span>';
     return '<article class="card" role="button" tabindex="0" data-id="'+it.id+'" aria-label="'+esc(it.title)+' 상세 보기">' +
       '<div class="pic">' + img +
         '<span class="pic-fb" aria-hidden="true"><b>'+esc(c.name)+'</b><span>사진 준비 중</span></span>' +
-        '<span class="b-cat">'+esc(c.name)+'</span>' +
-        '<span class="b-src'+(it.src==='goldbox'?'':' best')+'">'+s+'</span>' +
+        badgeHTML +
+        '<span class="b-src'+tg.cls+'">'+esc(tg.text)+'</span>' +
         '<button class="heart'+(isWish?' on':'')+'" type="button" data-wish="'+it.id+'" aria-label="찜하기" aria-pressed="'+(isWish?'true':'false')+'"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>' +
       '</div>' +
       '<div class="card-body">' +
         '<h3>'+esc(it.title)+'</h3>' +
-        '<div class="price"><b>'+won(it.price)+'</b></div>' +
-        '<div class="cmeta">' + (it.rocket ? '<span class="t-rocket">로켓배송</span>' : '') + '<span class="sbadge">실사진</span></div>' +
+        '<div class="price">' + strikeHTML + '<b>'+won(it.price)+'</b></div>' +
+        '<div class="subrow">' + subHTML + '</div>' +
+        '<div class="cmeta">' + (it.rocket ? '<span class="t-rocket">로켓배송</span>' : '') + '<span class="sbadge">'+esc(c.name)+'</span></div>' +
       '</div>' +
     '</article>';
   }
@@ -861,6 +924,30 @@ a{color:inherit}
     $('dFull').textContent = it.full;
     $('dPrice').textContent = won(it.price);
     $('tNow').textContent = won(it.price);
+    var dd = dealInfo(it);
+    var dOrig = $('dOrig');
+    if (dd.strikep != null) { dOrig.textContent = won(dd.strikep); dOrig.style.display = ''; }
+    else { dOrig.style.display = 'none'; }
+    $('tListRow').style.display = dd.hasDisc ? '' : 'none';
+    $('tPctRow').style.display = dd.hasDisc ? '' : 'none';
+    $('tPrevRow').style.display = (it.prevPrice != null) ? '' : 'none';
+    if (dd.hasDisc) {
+      $('tList').textContent = won(it.origPrice);
+      $('tPct').textContent = it.discountPct + '% · ' + won(it.origPrice - it.price) + ' 절약';
+    }
+    if (it.prevPrice != null) {
+      $('tPrev').textContent = won(it.prevPrice) + (dd.hasDrop ? ' → ' + it.dropPct + '%↓ (' + won(it.dropAmt) + ')' : ' · 변동 없음');
+    }
+    var dNote = $('dNote');
+    if (dd.hasDisc) {
+      dNote.textContent = '정가 ' + won(it.origPrice) + '은 ' + DISC_AT + ' 쿠팡 골드박스 공개 표시 정가(일반회원가 기준)로, 공개 가격 미러 2곳(goldbox.today · rankingbox.kr)에서 교차 확인한 값이에요. 와우회원가와 쿠폰에 따라 실제 결제금액은 달라질 수 있어요.';
+      dNote.style.display = '';
+    } else if (dd.hasDrop) {
+      dNote.textContent = '직전 수집가 ' + won(it.prevPrice) + ' 대비 ' + won(it.dropAmt) + '(' + it.dropPct + '%) 내려간 실제 가격 기록이에요.';
+      dNote.style.display = '';
+    } else {
+      dNote.style.display = 'none';
+    }
     $('tShip').textContent = it.rocket ? '로켓배송' : '판매처 확인';
     $('tSrc').textContent = it.src === 'goldbox' ? '골드박스 (실시간)' : '카테고리 베스트 (실시간)';
     $('tTs').textContent = UPDATED;
@@ -927,6 +1014,27 @@ a{color:inherit}
   catFade();
   peekPlat();
 
+  /* ── deal-live-feed 저장값 훅 (피클이 동기화한 feed.json과 같은 형식) ── */
+  function applyLocalLiveFeed(){
+    try {
+      var raw = localStorage.getItem('deal-live-feed');
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      var arr = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : null);
+      if (!arr || !arr.length) return false;
+      ITEMS = arr.map(normItem);
+      if (d && d.updatedKST) UPDATED = d.updatedKST;
+      if (d && d.disclosure) DISCLOSURE = d.disclosure;
+      if (d && d.discountCheckedAt) DISC_AT = d.discountCheckedAt;
+      reindex(); refreshCounts();
+      $('footTs').textContent = UPDATED;
+      $('noteTs').textContent = UPDATED;
+      document.documentElement.setAttribute('data-feed', 'local');
+      return true;
+    } catch (e) { return false; }
+  }
+  if (applyLocalLiveFeed()) { render(); }
+
   function openFromHash(){
     var m = /item=([a-z0-9-]+)/.exec(location.hash || '');
     if (m) openDetail(m[1]);
@@ -940,6 +1048,7 @@ a{color:inherit}
       if (!d || !Array.isArray(d.items) || !d.items.length) return;
       ITEMS = d.items.map(normItem);
       if (d.updatedKST) UPDATED = d.updatedKST;
+      if (d.discountCheckedAt) DISC_AT = d.discountCheckedAt;
       reindex(); refreshCounts();
       $('footTs').textContent = UPDATED;
       $('noteTs').textContent = UPDATED;
