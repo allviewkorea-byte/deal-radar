@@ -184,7 +184,7 @@ a{color:inherit}
 .sheet-wrap{position:fixed;inset:0;z-index:20;display:none}
 .sheet-wrap.open{display:block}
 .backdrop{position:absolute;inset:0;background:rgba(17,19,24,.52)}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:#fff;border-radius:12px 12px 0 0;padding:8px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(17,19,24,.24);animation:up .24s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 20px);overflow-y:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:#fff;border-radius:12px 12px 0 0;padding:8px 16px calc(24px + env(safe-area-inset-bottom, 0px));box-shadow:0 -12px 40px rgba(17,19,24,.24);animation:up .24s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 20px);overflow-y:auto}
 @keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
 .grab{width:36px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 10px}
 .shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -212,22 +212,6 @@ a{color:inherit}
 .bdrow .v{font-weight:700;color:var(--ink);letter-spacing:-.02em;text-align:right}
 .bdrow.rate{background:var(--surf)}
 .bdrow.rate .v{color:var(--red);font-weight:800}
-
-.hcard{margin-top:12px;background:var(--ink);border-radius:10px;padding:12px 12px 11px;color:#fff}
-.hchead{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.hchead .lab{font-size:10px;font-weight:700;color:#9CA3AF;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.hchead .lab svg{width:11px;height:11px}
-.hchead .tag{flex:none;font-size:9px;font-weight:800;color:#fff;background:var(--red);border-radius:4px;padding:2px 6px;letter-spacing:-.005em;white-space:nowrap}
-.hctext{margin:8px 0 0;-webkit-user-select:text;user-select:text}
-.hctext *{-webkit-user-select:text;user-select:text}
-.hctext .em{display:block;font-size:13.5px;font-weight:800;line-height:1.4;color:#fff;letter-spacing:-.025em}
-.hctext .ln{display:block;margin-top:2px;font-size:11.5px;font-weight:500;line-height:1.5;color:#D1D5DB;letter-spacing:-.02em}
-.hctext small{display:block;margin-top:3px;font-size:10.5px;font-weight:500;line-height:1.45;color:#9CA3AF;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
-.hcfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
-.hctags{font-size:10px;font-weight:600;color:#9CA3AF;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:text;user-select:text}
-.cpbtn{flex:none;height:28px;padding:0 10px;border-radius:6px;border:0;background:#fff;color:var(--ink);font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;letter-spacing:-.02em}
-.cpbtn svg{width:12px;height:12px}
-.cpbtn:active{transform:scale(.96)}
 
 .dacts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .btn{width:100%;border-radius:10px;display:flex;align-items:center;gap:8px;text-decoration:none;letter-spacing:-.02em;border:0}
@@ -341,7 +325,7 @@ a{color:inherit}
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
     <div class="grab"></div>
     <div class="shead">
-      <span class="lbl"><i></i>특가 상세 · 자동 카피</span>
+      <span class="lbl"><i></i>특가 상세</span>
       <span class="sright"><span class="demo">실시간 연동</span><button class="xbtn" id="closeSheet" type="button" aria-label="닫기"><svg><use href="#i-x"/></svg></button></span>
     </div>
     <div class="dpic" id="dPic">
@@ -369,22 +353,6 @@ a{color:inherit}
       <div class="bdrow"><span class="k">API 기준 시각</span><span class="v" id="tTs">-</span></div>
     </div>
     <p class="dnote" id="dNote" style="display:none"></p>
-
-    <div class="hcard">
-      <div class="hchead">
-        <span class="lab"><svg><use href="#i-copy"/></svg>자동 생성 카피 · 1초 공유</span>
-        <span class="tag">오늘의 득템픽</span>
-      </div>
-      <p class="hctext" id="dHook">
-        <span class="em" id="hL1">패션 특가 · 오늘의 득템픽!</span>
-        <span class="ln" id="hL2">쿠팡 골드박스에서 발견 — 상품명</span>
-        <small id="hL3">지금 0원 · 로켓배송</small>
-      </p>
-      <div class="hcfoot">
-        <span class="hctags" id="dTags">#득템픽 #쿠팡특가</span>
-        <button class="cpbtn" id="copyHook" type="button"><svg><use href="#i-copy"/></svg>카피 복사</button>
-      </div>
-    </div>
 
     <div class="dacts">
       <a class="btn btn-go" id="goBuy" href="#" target="_blank" rel="noopener noreferrer">
@@ -733,25 +701,6 @@ a{color:inherit}
 
   /* ── hook copy ── */
   function hookHead(cat){ return CAT[cat].name + ' · 오늘의 득템픽'; }
-  function hookLines(it){
-    var c = CAT[it.cat], s = srcName(it.src);
-    var hasDisc = it.discountPct != null && it.origPrice != null && it.origPrice > it.price;
-    var hasDrop = it.dropPct != null && it.prevPrice != null && it.prevPrice > it.price;
-    var now = '지금 ' + won(it.price);
-    if (hasDisc) now += ' (정가 ' + won(it.origPrice) + ' · ' + it.discountPct + '% 할인, ' + won(it.origPrice - it.price) + ' 절약)';
-    else if (hasDrop) now += ' (직전 ' + won(it.prevPrice) + ' → ' + it.dropPct + '%↓, ' + won(it.prevPrice - it.price) + ' 인하)';
-    return {
-      l1: c.name + ' 특가 · 오늘의 득템픽!',
-      l2: '쿠팡 ' + (it.src === 'goldbox' ? '골드박스' : '베스트 랭킹') + '에서 발견 — ' + it.title,
-      l3: now + ' · ' + (it.rocket ? '로켓배송' : '쿠팡에서 확인'),
-      tags: '#득템픽 #쿠팡특가 #' + s + ' #' + c.name
-    };
-  }
-  function hookPlain(it){
-    var h = hookLines(it);
-    return h.l1 + '\n' + h.l2 + '\n' + h.l3 + '\n' + it.u + '\n' + h.tags + '\n' + DISCLOSURE;
-  }
-
   function copyText(text, okMsg, onOk){
     var ok = false;
     try {
@@ -967,7 +916,7 @@ a{color:inherit}
     var it = ITEMS.filter(function(x){ return x.id === id; })[0];
     if (!it) return;
     current = it;
-    var c = CAT[it.cat], h = hookLines(it);
+    var c = CAT[it.cat];
     $('dCat').textContent = c.name;
     $('dFbCat').textContent = c.name;
     $('dSrc').textContent = it.src === 'goldbox' ? '골드박스' : '베스트';
@@ -1006,10 +955,6 @@ a{color:inherit}
     $('tShip').textContent = it.rocket ? '로켓배송' : '판매처 확인';
     $('tSrc').textContent = it.src === 'goldbox' ? '골드박스 (실시간)' : '카테고리 베스트 (실시간)';
     $('tTs').textContent = UPDATED;
-    $('hL1').textContent = h.l1;
-    $('hL2').textContent = h.l2;
-    $('hL3').textContent = h.l3;
-    $('dTags').textContent = h.tags;
     var dPic = $('dPic'), dImg = $('dImg');
     dPic.classList.remove('is-fail');
     if (it.img) { dImg.src = it.img; dImg.alt = it.title; }
@@ -1022,12 +967,12 @@ a{color:inherit}
     var bell = $('priceAlert'), on = itemAlerts.has(it.id);
     bell.setAttribute('aria-pressed', on ? 'true' : 'false'); bell.classList.toggle('on', on);
     $('bellTxt').textContent = on ? '최저가 알림 신청됨' : '최저가 알림 받기';
-    $('copyHook').innerHTML = '<svg><use href="#i-copy"/></svg>카피 복사';
 
     var tEl = $('toast'); tEl.classList.remove('show'); clearTimeout(toastTimer);
     lastScroll = window.scrollY || window.pageYOffset || 0;
     window.scrollTo(0, 0);
     sheetWrap.classList.add('open');
+    $('sheet').scrollTop = 0;
     sheetWrap.setAttribute('aria-hidden','false');
     document.documentElement.style.overflow = 'hidden';
   }
@@ -1042,13 +987,56 @@ a{color:inherit}
   $('closeSheet').addEventListener('click', closeDetail);
   $('backdrop').addEventListener('click', closeDetail);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && sheetWrap.classList.contains('open')) closeDetail(); });
-
-  $('copyHook').addEventListener('click', function(){
-    if (!current) return;
-    copyText(hookPlain(current), '특가 카피가 복사됐어요 · 링크·고지 포함!', function(){
-      $('copyHook').innerHTML = '<svg><use href="#i-copy"/></svg>복사 완료!';
-    });
-  });
+  /* ── 쓸어내려 닫기: 핸들·헤더는 언제든, 본문은 scrollTop<=0에서 아래로 당길 때만 ── */
+  (function(){
+    var sh = $('sheet'), bk = $('backdrop');
+    var st = 0, sy = 0, sx = 0, dy = 0, lastY = 0, lastT = 0, vel = 0, baseOp = 1, zone = false;
+    function resetDrag(){
+      sh.style.transition = ''; sh.style.transform = ''; sh.style.animation = '';
+      bk.style.transition = ''; bk.style.opacity = '';
+    }
+    sh.addEventListener('touchstart', function(e){
+      if (!sheetWrap.classList.contains('open') || e.touches.length > 1) return;
+      var t = e.touches[0];
+      zone = !!(e.target && e.target.closest && e.target.closest('.grab,.shead'));
+      if (!zone && sh.scrollTop > 0) return;
+      st = 1; sy = lastY = t.clientY; sx = t.clientX; lastT = Date.now(); dy = 0; vel = 0;
+    }, {passive:true});
+    sh.addEventListener('touchmove', function(e){
+      if (!st) return;
+      var t = e.touches[0], y = t.clientY - sy, x = t.clientX - sx;
+      if (st === 1) {
+        if (y <= 0 || x * x > y * y) { st = 0; return; }
+        if (!zone && sh.scrollTop > 0) { st = 0; return; }
+        st = 2;
+        if (sh.getAnimations) sh.getAnimations().forEach(function(a){ a.cancel(); });
+        baseOp = parseFloat(getComputedStyle(bk).opacity) || 1;
+        sh.style.animation = 'none'; sh.style.transition = 'none'; bk.style.transition = 'none';
+      }
+      if (e.cancelable) e.preventDefault();
+      dy = y;
+      sh.style.transform = 'translateY(' + y + 'px)';
+      bk.style.opacity = String(baseOp * Math.max(0, 1 - y / 360));
+      var now = Date.now();
+      if (now > lastT) vel = (y - lastY) / (now - lastT);
+      lastY = y; lastT = now;
+    }, {passive:false});
+    function endDrag(){
+      if (!st) return;
+      if (st === 2) {
+        if (dy >= 80 || (dy >= 40 && vel > 0.5)) { resetDrag(); closeDetail(); }
+        else {
+          sh.style.transition = 'transform .24s cubic-bezier(.22,1,.36,1)';
+          sh.style.transform = 'translateY(0)';
+          bk.style.transition = 'opacity .24s ease'; bk.style.opacity = '';
+          setTimeout(resetDrag, 260);
+        }
+      }
+      st = 0;
+    }
+    sh.addEventListener('touchend', endDrag);
+    sh.addEventListener('touchcancel', endDrag);
+  })();
 
   $('priceAlert').addEventListener('click', function(){
     if (!current) return;
