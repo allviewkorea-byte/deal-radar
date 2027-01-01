@@ -219,9 +219,10 @@ a{color:inherit}
 .btn .txt b{font-size:14.5px;font-weight:800}
 .btn .txt small{font-size:9.5px;font-weight:500;margin-top:2px}
 .btn svg{flex:none}
-.btn-go{height:50px;padding:0 14px;background:var(--ink);color:#fff;justify-content:space-between}
+.btn-go{position:relative;height:50px;padding:0 14px;background:var(--ink);color:#fff;justify-content:center}
+.btn-go .txt{align-items:center;text-align:center}
 .btn-go .txt small{color:rgba(255,255,255,.62)}
-.btn-go .arw{width:18px;height:18px}
+.btn-go .arw{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:18px;height:18px}
 .btn-bell{height:46px;padding:0 14px;background:#fff;border:1px solid var(--ink);color:var(--ink);justify-content:center}
 .btn-bell>svg{width:16px;height:16px}
 .btn-bell .txt{text-align:left}
